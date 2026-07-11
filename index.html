@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Video Editor</title>
+    <style>
+        /* CONFIGURAÇÕES GERAIS E PALETA (Preto, Branco, Cinza) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Linhas finas inspiradas em quadrinhos/teias minimalistas */
+        .border-spider {
+            border: 1px solid #222222;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* HEADER / NAVBAR */
+        header {
+            padding: 30px 0;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar-placeholder {
+            width: 45px;
+            height: 45px;
+            background-color: #222222;
+            border-radius: 50%;
+            border: 1px solid #444444;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: #888888;
+            overflow: hidden;
+        }
+
+        .avatar-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .logo-text {
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-size: 1.1rem;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+            font-size: 0.9rem;
+            color: #888888;
+        }
+
+        nav ul li a:hover {
+            color: #ffffff;
+            transition: color 0.3s ease;
+        }
+
+        /* HERO SECTION (Abaixo do Header) */
+        .hero {
+            padding: 100px 0;
+            border-bottom: 1px solid #1a1a1a;
+            position: relative;
+        }
+
+        /* Padrão sutil de teia/grid ao fundo */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: linear-gradient(to right, #111 1px, transparent 1px), linear-gradient(to bottom, #111 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-tag {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #888888;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .hero-title {
+            font-size: 2.8rem;
+            line-height: 1.3;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 30px;
+        }
+
+        .hero-title span {
+            color: #888888;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #ffffff;
+            color: #000000;
+            padding: 14px 28px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            border: 1px solid #ffffff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: transparent;
+            color: #ffffff;
+        }
+
+        /* SHOWREEL SECTION */
+        .section-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #888888;
+            margin-bottom: 40px;
+        }
+
+        .showreel-section {
+            padding: 80px 0;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .video-container {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background-color: #121212;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #444444;
+            position: relative;
+        }
+
+        /* PORTFOLIO GRID */
+        .portfolio-section {
+            padding: 80px 0;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .grid-item {
+            background-color: #0d0d0d;
+            transition: transform 0.3s ease;
+        }
+
+        .grid-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .thumbnail-placeholder {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background-color: #161616;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #444444;
+            filter: grayscale(100%);
+            transition: filter 0.3s ease;
+        }
+
+        .grid-item:hover .thumbnail-placeholder {
+            filter: grayscale(0%);
+        }
+
+        .item-info {
+            padding: 20px;
+            border-top: none;
+        }
+
+        .item-category {
+            font-size: 0.75rem;
+            color: #888888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .item-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* CONTACT / FOOTER */
+        footer {
+            padding: 100px 0 60px 0;
+            text-align: center;
+        }
+
+        .footer-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .email-link {
+            font-size: 1.3rem;
+            color: #ffffff;
+            border-bottom: 1px solid #ffffff;
+            padding-bottom: 5px;
+            display: inline-block;
+            margin-bottom: 40px;
+            transition: color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .email-link:hover {
+            color: #888888;
+            border-color: #888888;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            color: #444444;
+            font-size: 0.9rem;
+        }
+
+        .social-links a:hover {
+            color: #ffffff;
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2rem; }
+            nav ul { display: none; } /* Simplificação para mobile */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <div class="logo-area">
+                <div class="avatar-placeholder">
+                    <img src="terno.jpg" alt="Logo">
+                </div>
+                <div class="logo-text">DAIKI EDITOR</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#showreel">Showreel</a></li>
+                    <li><a href="#work">Selected Work</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-tag">Available for Freelance</span>
+                <h1 class="hero-title">
+                    Video Editor with 1+ year of experience specializing in <span>YouTube content for gamers, PNGTubers, VTubers,</span> and short-form content creators.
+                </h1>
+                <a href="#contact" class="cta-button">LET'S COLLABORATE</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="showreel" class="showreel-section">
+    <div class="container">
+        <h2 class="section-title">// Featured Showreel</h2>
+        
+        <a href="https://www.youtube.com/watch?v=asSBUU-kBrA" target="_blank" class="video-container border-spider" style="text-decoration: none; flex-direction: column; gap: 15px; cursor: pointer; transition: background-color 0.3s ease;">
+            <div style="font-size: 1.4rem; font-weight: 700; color: #ffffff; letter-spacing: 1px;">
+                WATCH PORTFOLIO ON YOUTUBE ↗
+            </div>
+            <div style="font-size: 0.85rem; color: #666666; text-transform: uppercase; letter-spacing: 1px;">
+                Click to open project in a new tab
+            </div>
+        </a>
+    </div>
+</section>
+
+    <section id="work" class="portfolio-section">
+        <div class="container">
+            <h2 class="section-title">// Selected Work</h2>
+            
+            <div class="grid">
+                <div class="grid-item border-spider">
+                    <div class="thumbnail-placeholder">
+                        <span>[ Video Thumbnail ]</span>
+                    </div>
+                    <div class="item-info">
+                        <div class="item-category">Gaming / YouTube</div>
+                        <div class="item-title">Epic Let's Play Edit</div>
+                    </div>
+                </div>
+
+                <div class="grid-item border-spider">
+                    <div class="thumbnail-placeholder">
+                        <span>[ Video Thumbnail ]</span>
+                    </div>
+                    <div class="item-info">
+                        <div class="item-category">VTuber / Stream Highlights</div>
+                        <div class="item-title">Dynamic VTuber Moments</div>
+                    </div>
+                </div>
+
+                <div class="grid-item border-spider">
+                    <div class="thumbnail-placeholder">
+                        <span>[ Video Thumbnail ]</span>
+                    </div>
+                    <div class="item-info">
+                        <div class="item-category">Short-form / TikTok / Reels</div>
+                        <div class="item-title">High-Retention Short</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-title">Let's build something epic.</div>
+            <a href="mailto:seu-email@gmail.com" class="email-link">your-email@example.com</a>
+            
+            <div class="social-links">
+                <a href="#" target="_blank">Twitter / X</a>
+                <a href="#" target="_blank">LinkedIn</a>
+                <a href="#" target="_blank">YouTube</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
