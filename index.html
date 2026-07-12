@@ -13,10 +13,24 @@
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-content {
+            animation: fadeInUp 0.9s ease both;
+        }
+
         body {
             background-color: #0a0a0a;
             color: #ffffff;
             overflow-x: hidden;
+            position: relative;
         }
 
         a {
@@ -77,6 +91,56 @@
             font-weight: 700;
             letter-spacing: 1px;
             font-size: 1.1rem;
+            position: relative;
+            display: inline-block;
+            padding: 6px 0 8px 0;
+        }
+
+        .logo-editor {
+            color: #ff3b3b;
+            text-shadow: 0 0 8px rgba(255, 59, 59, 0.6), 0 0 18px rgba(255, 59, 59, 0.3);
+        }
+
+        .logo-timeline-track {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: #2a2a2a;
+        }
+
+        .logo-playhead {
+            position: absolute;
+            top: -2px;
+            left: 0;
+            width: 10px;
+            height: 8px;
+            background-color: #ff3b3b;
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            box-shadow: 0 0 8px rgba(255, 59, 59, 0.8);
+            transform: translateX(-50%);
+            animation: scrub 4.5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+            z-index: 2;
+        }
+
+        .logo-playhead::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            width: 1px;
+            height: 26px;
+            background-color: rgba(255, 59, 59, 0.45);
+            transform: translateX(-50%);
+        }
+
+        @keyframes scrub {
+            0%   { left: 0%; }
+            45%  { left: 100%; }
+            50%  { left: 100%; }
+            95%  { left: 0%; }
+            100% { left: 0%; }
         }
 
         nav ul {
@@ -153,9 +217,29 @@
             color: #ffffff;
         }
 
+        /* TEXTURA HALFTONE ESTILO QUADRINHO */
+        .halftone-bg {
+            position: relative;
+        }
+
+        .halftone-bg::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: radial-gradient(circle, rgba(255, 255, 255, 0.03) 1px, transparent 1.2px);
+            background-size: 16px 16px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .halftone-bg > .container {
+            position: relative;
+            z-index: 1;
+        }
+
         /* SHOWREEL SECTION */
         .section-title {
-            font-size: 0.85rem;
+            font-size: 1rem;
             text-transform: uppercase;
             letter-spacing: 3px;
             color: #888888;
@@ -178,6 +262,143 @@
             position: relative;
         }
 
+        /* TRUSTED BY / CLIENTES */
+        .trusted-section {
+            padding: 60px 0;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .trusted-label {
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #666666;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .trusted-names {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .trusted-names span {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #555555;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: color 0.3s ease, text-shadow 0.3s ease;
+        }
+
+        .trusted-names span:hover {
+            color: #ff3b3b;
+            text-shadow: 0 0 10px rgba(255, 59, 59, 0.7), 0 0 24px rgba(255, 59, 59, 0.4);
+        }
+
+        .trusted-names span.active-filter {
+            color: #ff3b3b;
+            text-shadow: 0 0 10px rgba(255, 59, 59, 0.7), 0 0 24px rgba(255, 59, 59, 0.4);
+        }
+
+        .trusted-names span:hover {
+            color: #ffffff;
+        }
+
+        /* STATS */
+        .stats-section {
+            padding: 70px 0;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .stat-card {
+            position: relative;
+            text-align: center;
+            padding: 45px 20px;
+            border-radius: 16px;
+            background-color: #0d0d0d;
+            border: 1px solid #222222;
+            overflow: hidden;
+            cursor: default;
+            transition: transform 0.35s ease, border-color 0.35s ease;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 140%;
+            height: 140%;
+            background: radial-gradient(circle, rgba(255, 59, 59, 0.28) 0%, rgba(255, 59, 59, 0) 65%);
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 59, 59, 0.35);
+        }
+
+        .stat-card:hover::before {
+            opacity: 1;
+        }
+
+        .stat-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-number {
+            font-size: 2.6rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 8px;
+        }
+
+        .stat-glow {
+            color: #ff3b3b;
+            text-shadow: 0 0 6px rgba(255, 59, 59, 0.45), 0 0 14px rgba(255, 59, 59, 0.25);
+        }
+
+        .narrator-note {
+            text-align: right;
+            font-style: italic;
+            font-size: 0.8rem;
+            color: #555555;
+            margin-top: 25px;
+            letter-spacing: 0.3px;
+        }
+
+        .narrator-note .attribution {
+            display: block;
+            margin-top: 4px;
+            font-style: normal;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #ff3b3b;
+            text-shadow: 0 0 6px rgba(255, 59, 59, 0.4);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #888888;
+        }
+
         /* PORTFOLIO GRID */
         .portfolio-section {
             padding: 80px 0;
@@ -192,11 +413,65 @@
 
         .grid-item {
             background-color: #0d0d0d;
-            transition: transform 0.3s ease;
+            border-radius: 14px;
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+
+        .grid-item::before {
+            content: '';
+            position: absolute;
+            inset: 12px;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0.45;
+            transition: opacity 0.35s ease;
+            background-image:
+                linear-gradient(#ff3b3b, #ff3b3b), linear-gradient(#ff3b3b, #ff3b3b),
+                linear-gradient(#ff3b3b, #ff3b3b), linear-gradient(#ff3b3b, #ff3b3b),
+                linear-gradient(#ff3b3b, #ff3b3b), linear-gradient(#ff3b3b, #ff3b3b),
+                linear-gradient(#ff3b3b, #ff3b3b), linear-gradient(#ff3b3b, #ff3b3b);
+            background-repeat: no-repeat;
+            background-size: 16px 2px, 2px 16px, 16px 2px, 2px 16px, 16px 2px, 2px 16px, 16px 2px, 2px 16px;
+            background-position:
+                top left, top left,
+                top right, top right,
+                bottom left, bottom left,
+                bottom right, bottom right;
+        }
+
+        .grid-item:hover::before {
+            opacity: 1;
+        }
+
+        .grid-item::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 130%;
+            height: 130%;
+            background: radial-gradient(circle, rgba(255, 59, 59, 0.22) 0%, rgba(255, 59, 59, 0) 65%);
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+            z-index: 0;
         }
 
         .grid-item:hover {
-            transform: translateY(-5px);
+            transform: translateY(-8px);
+            border-color: rgba(255, 59, 59, 0.3);
+        }
+
+        .grid-item:hover::after {
+            opacity: 1;
+        }
+
+        .grid-item > * {
+            position: relative;
+            z-index: 1;
         }
 
         .thumbnail-placeholder {
@@ -227,6 +502,15 @@
             letter-spacing: 1px;
             margin-bottom: 5px;
         }
+
+
+.thumbnail-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    }
+
 
         .item-title {
             font-size: 1.1rem;
@@ -276,6 +560,33 @@
         @media (max-width: 768px) {
             .hero-title { font-size: 2rem; }
             nav ul { display: none; } /* Simplificação para mobile */
+            .trusted-names { gap: 25px; }
+            .trusted-names span { font-size: 1.1rem; }
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+
+        /* TOAST DE "COPIADO" */
+        .copy-toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background-color: #ffffff;
+            color: #000000;
+            padding: 12px 24px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            border-radius: 4px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .copy-toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
         }
     </style>
 </head>
@@ -287,11 +598,14 @@
                 <div class="avatar-placeholder">
                     <img src="terno.jpg" alt="Logo">
                 </div>
-                <div class="logo-text">DAIKI EDITOR</div>
+                <div class="logo-text">DAIKI <span class="logo-editor">EDITOR</span>
+                    <div class="logo-timeline-track"></div>
+                    <div class="logo-playhead"></div>
+                </div>
             </div>
             <nav>
                 <ul>
-                    <li><a href="#showreel">Showreel</a></li>
+                    <li><a href="#showreel">Spotlight</a></li>
                     <li><a href="#work">Selected Work</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
@@ -304,73 +618,299 @@
             <div class="hero-content">
                 <span class="hero-tag">Available for Freelance</span>
                 <h1 class="hero-title">
-                    Video Editor with 1+ year of experience specializing in <span>YouTube content for gamers, PNGTubers, VTubers,</span> and short-form content creators.
+                    Video Editor with 1+ year of experience editing <span>long-form gaming content for YouTube channels with 10M+ combined views.</span>
                 </h1>
-                <a href="#contact" class="cta-button">LET'S COLLABORATE</a>
+                <a href="https://x.com/DaikiEditor" target="_blank" rel="noopener" class="cta-button">DM ME ON X →</a>
             </div>
         </div>
     </section>
 
-    <section id="showreel" class="showreel-section">
+    <section class="stats-section halftone-bg">
         <div class="container">
-            <h2 class="section-title">// Featured Showreel</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number stat-glow">10M+</div>
+                    <div class="stat-label">Total Views</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number stat-glow">40+</div>
+                    <div class="stat-label">Videos for a Single Client</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number stat-glow">1+</div>
+                    <div class="stat-label">Year of Experience</div>
+                </div>
+            </div>
+            <p class="narrator-note">"With great power comes great responsibility."<span class="attribution">— Ben Parker</span></p>
+        </div>
+    </section>
+
+    <section id="showreel" class="showreel-section halftone-bg">
+        <div class="container">
+            <h2 class="section-title">// Client Spotlight</h2>
             <div class="video-container border-spider">
                 <iframe width="90%" height="90%" src="https://www.youtube.com/embed/asSBUU-kBrA?si=Yhso6gZNSopbHpFQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
+            <p style="color: #999999; font-size: 1.05rem; margin-top: 20px; max-width: 700px;">One of my favorite edits — a deep dive into my pacing and storytelling style for a client I've worked extensively with.</p>
         </div>
     </section>
 
-    <section id="work" class="portfolio-section">
+    <section class="trusted-section halftone-bg">
+        <div class="container">
+            <div class="trusted-label">// Channels I've Edited For (click to filter)</div>
+            <div class="trusted-names">
+                <span data-channel="ashele" onclick="filterChannel('ashele')">ASHELE</span>
+                <span data-channel="layla" onclick="filterChannel('layla')">LAYLA</span>
+                <span data-channel="hypercookie" onclick="filterChannel('hypercookie')">HYPERCOOKIE</span>
+                <span data-channel="rex" onclick="filterChannel('rex')">REX</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="work" class="portfolio-section halftone-bg">
         <div class="container">
             <h2 class="section-title">// Selected Work</h2>
             
-            <div class="grid">
-                <div class="grid-item border-spider">
-                    <div class="thumbnail-placeholder">
-                        <span>[ Video Thumbnail ]</span>
-                    </div>
-                    <div class="item-info">
-                        <div class="item-category">Gaming / YouTube</div>
-                        <div class="item-title">Epic Let's Play Edit</div>
-                    </div>
-                </div>
+            <div class="grid" id="portfolioGrid">
 
-                <div class="grid-item border-spider">
-                    <div class="thumbnail-placeholder">
-                        <span>[ Video Thumbnail ]</span>
+                <a href="https://www.youtube.com/watch?v=a7X1QeyOG6I&t" target="_blank" data-channel="hypercookie" class="portfolio-card" style="text-decoration: none; display: block;">                
+                    <div class="grid-item border-spider">
+                        <div class="thumbnail-placeholder">
+                            <img src="https://i.ytimg.com/vi/a7X1QeyOG6I/sddefault.jpg" alt="Thumbnail do vídeo">
+                        </div>
+                        <div class="item-info">
+                            <div class="item-category">Edited for HyperCookie</div>
+                            <div class="item-title">Everytime I fall In Roblox Obby...</div>
+                        </div>
                     </div>
-                    <div class="item-info">
-                        <div class="item-category">VTuber / Stream Highlights</div>
-                        <div class="item-title">Dynamic VTuber Moments</div>
-                    </div>
-                </div>
+                </a>
 
-                <div class="grid-item border-spider">
-                    <div class="thumbnail-placeholder">
-                        <span>[ Video Thumbnail ]</span>
+                <a href="https://www.youtube.com/watch?v=U-Xs6nw5cXg&t=" target="_blank" data-channel="layla" class="portfolio-card" style="text-decoration: none; display: block;">
+                    <div class="grid-item border-spider">
+                        <div class="thumbnail-placeholder">
+                            <img src="https://i.ytimg.com/vi/U-Xs6nw5cXg/sddefault.jpg" alt="Thumbnail do vídeo">
+                        </div>
+                        <div class="item-info">
+                            <div class="item-category">Edited for Layla (+1M Views)</div>
+                            <div class="item-title">My First Day Back To School Was A MESS!..(Brookhaven)</div>
+                        </div>
                     </div>
-                    <div class="item-info">
-                        <div class="item-category">Short-form / TikTok / Reels</div>
-                        <div class="item-title">High-Retention Short</div>
+                </a>
+
+                <a href="https://www.youtube.com/watch?v=ZUe9yIgvwpM" target="_blank" data-channel="rex" class="portfolio-card" style="text-decoration: none; display: block;">
+
+                    <div class="grid-item border-spider">
+                        <div class="thumbnail-placeholder">
+                        <img src="https://i.ytimg.com/vi/ZUe9yIgvwpM/sddefault.jpg" alt="Thumbnail do vídeo">
+                        </div>
+                        <div class="item-info">
+                            <div class="item-category">Edited for Rex</div>
+                            <div class="item-title">ROBLOX GIANT JENGA...</div>
+                        </div>
                     </div>
-                </div>
+                </a>
+
+                <a href="https://www.youtube.com/watch?v=QzbzpXnwAJU" target="_blank" data-channel="ashele" class="portfolio-card" style="text-decoration: none; display: block;">
+                    <div class="grid-item border-spider">
+                        <div class="thumbnail-placeholder">
+                            <img src="https://i.ytimg.com/vi/QzbzpXnwAJU/sddefault.jpg" alt="Thumbnail do vídeo">
+                        </div>
+                        <div class="item-info">
+                            <div class="item-category">Edited for Ashele</div>
+                            <div class="item-title">DON'T TRUST The DOLL at 3AM in Dress To Impress..</div>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="https://www.youtube.com/watch?v=C1d2WDcnkLY" target="_blank" data-channel="ashele" class="portfolio-card" style="text-decoration: none; display: block;">
+                    <div class="grid-item border-spider">
+                        <div class="thumbnail-placeholder">
+                            <img src="https://i.ytimg.com/vi/C1d2WDcnkLY/sddefault.jpg" alt="Thumbnail do vídeo">
+                        </div>
+                        <div class="item-info">
+                            <div class="item-category">Edited for Ashele</div>
+                            <div class="item-title">I Forgot to STOP RECORDING.. (DON'T WATCH)</div>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="https://www.youtube.com/watch?v=xfe94UoznGA" target="_blank" data-channel="ashele" class="portfolio-card" style="text-decoration: none; display: block;">
+                    <div class="grid-item border-spider">
+                        <div class="thumbnail-placeholder">
+                            <img src="https://i.ytimg.com/vi/xfe94UoznGA/sddefault.jpg" alt="Thumbnail do vídeo">
+                        </div>
+                        <div class="item-info">
+                            <div class="item-category">Edited for Ashele</div>
+                            <div class="item-title">DON'T PLAY Dress To Impress in Your BASEMENT..</div>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="https://www.youtube.com/watch?v=sLdy2MT4kKw" target="_blank" data-channel="layla" class="portfolio-card" style="text-decoration: none; display: block;">
+                    <div class="grid-item border-spider">
+                        <div class="thumbnail-placeholder">
+                            <img src="https://i.ytimg.com/vi/sLdy2MT4kKw/sddefault.jpg" alt="Thumbnail do vídeo">
+                        </div>
+                        <div class="item-info">
+                            <div class="item-category">Edited for Layla</div>
+                            <div class="item-title">HARDEST Roblox KPOP DEMON HUNTERS Games!</div>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="https://www.youtube.com/watch?v=6VsOab3HFt4" target="_blank" data-channel="layla" class="portfolio-card" style="text-decoration: none; display: block;">
+                    <div class="grid-item border-spider">
+                        <div class="thumbnail-placeholder">
+                            <img src="https://i.ytimg.com/vi/6VsOab3HFt4/sddefault.jpg" alt="Thumbnail do vídeo">
+                        </div>
+                        <div class="item-info">
+                            <div class="item-category">Edited for Layla</div>
+                            <div class="item-title">I Woke Up As A KPOP DEMON HUNTER! (Brookhaven)</div>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="https://www.youtube.com/watch?v=MwebwFGGnFw" target="_blank" data-channel="layla" class="portfolio-card" style="text-decoration: none; display: block;">
+                    <div class="grid-item border-spider">
+                        <div class="thumbnail-placeholder">
+                            <img src="https://i.ytimg.com/vi/MwebwFGGnFw/sddefault.jpg" alt="Thumbnail do vídeo">
+                        </div>
+                        <div class="item-info">
+                            <div class="item-category">Edited for Layla</div>
+                            <div class="item-title">The Saja Boys Ruined Our Summer Vacation...(Brookhaven)</div>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="https://www.youtube.com/watch?v=C4ZHCHDGRCE" target="_blank" data-channel="layla" class="portfolio-card" style="text-decoration: none; display: block;">
+                    <div class="grid-item border-spider">
+                        <div class="thumbnail-placeholder">
+                            <img src="https://i.ytimg.com/vi/C4ZHCHDGRCE/sddefault.jpg" alt="Thumbnail do vídeo">
+                        </div>
+                        <div class="item-info">
+                            <div class="item-category">Edited for Layla</div>
+                            <div class="item-title">My Parents KICKED Us OUT Of Our House..(Brookhaven)</div>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="https://www.youtube.com/watch?v=3h4sLAkp6V0" target="_blank" data-channel="layla" class="portfolio-card" style="text-decoration: none; display: block;">
+                    <div class="grid-item border-spider">
+                        <div class="thumbnail-placeholder">
+                            <img src="https://i.ytimg.com/vi/3h4sLAkp6V0/sddefault.jpg" alt="Thumbnail do vídeo">
+                        </div>
+                        <div class="item-info">
+                            <div class="item-category">Edited for Layla</div>
+                            <div class="item-title">The DEER From 99 Nights STOLE My BROTHER!?!(Brookhaven)</div>
+                        </div>
+                    </div>
+                </a>
             </div>
 
+            <div id="filterEmptyMsg" style="display: none; text-align: center; color: #888888; padding: 40px 0;">
+                No videos added for this channel yet.
+            </div>
+
+            <div id="clearFilterWrap" style="display: none; text-align: center; margin-top: 30px;">
+                <a href="#work" onclick="clearFilter(event)" style="color: #888888; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #444444; padding-bottom: 4px;">← Show All</a>
+            </div>
         </div>
     </section>
 
-    <footer id="contact">
+    <footer id="contact" class="halftone-bg">
         <div class="container">
             <div class="footer-title">Let's build something epic.</div>
-            <a href="mailto:seu-email@gmail.com" class="email-link">your-email@example.com</a>
+            <a href="mailto:daiki.editor@gmail.com" class="email-link">daiki.editor@gmail.com</a>
             
             <div class="social-links">
-                <a href="#" target="_blank">Twitter / X</a>
-                <a href="#" target="_blank">LinkedIn</a>
-                <a href="#" target="_blank">YouTube</a>
+                <a href="https://x.com/DaikiEditor" target="_blank">Twitter / X</a>
+                <a href="#" onclick="copyDiscord(event)">Discord</a>
             </div>
         </div>
     </footer>
+
+    <div class="copy-toast" id="copyToast">Copiado: daikieditor</div>
+
+    <script>
+        function filterChannel(channel) {
+            const cards = document.querySelectorAll('.portfolio-card');
+            const emptyMsg = document.getElementById('filterEmptyMsg');
+            const clearWrap = document.getElementById('clearFilterWrap');
+            const spans = document.querySelectorAll('.trusted-names span');
+
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                if (card.getAttribute('data-channel') === channel) {
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            spans.forEach(span => {
+                span.classList.toggle('active-filter', span.getAttribute('data-channel') === channel);
+            });
+
+            emptyMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+            clearWrap.style.display = 'block';
+
+            document.getElementById('work').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function clearFilter(e) {
+            e.preventDefault();
+            const cards = document.querySelectorAll('.portfolio-card');
+            const emptyMsg = document.getElementById('filterEmptyMsg');
+            const clearWrap = document.getElementById('clearFilterWrap');
+            const spans = document.querySelectorAll('.trusted-names span');
+
+            cards.forEach(card => card.style.display = 'block');
+            spans.forEach(span => span.classList.remove('active-filter'));
+            emptyMsg.style.display = 'none';
+            clearWrap.style.display = 'none';
+        }
+
+        function copyDiscord(e) {
+            e.preventDefault();
+            const text = "daikieditor";
+
+            function showToast() {
+                const toast = document.getElementById('copyToast');
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 2000);
+            }
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(showToast).catch(() => {
+                    fallbackCopy(text);
+                    showToast();
+                });
+            } else {
+                fallbackCopy(text);
+                showToast();
+            }
+        }
+
+        function fallbackCopy(text) {
+            const input = document.createElement('textarea');
+            input.value = text;
+            input.style.position = 'fixed';
+            input.style.opacity = '0';
+            document.body.appendChild(input);
+            input.focus();
+            input.select();
+            try {
+                document.execCommand('copy');
+            } catch (err) {
+                console.error('Falha ao copiar:', err);
+            }
+            document.body.removeChild(input);
+        }
+    </script>
 
 </body>
 </html>
