@@ -158,9 +158,17 @@
 
         /* HERO SECTION (Abaixo do Header) */
         .hero {
-            padding: 100px 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 0;
             border-bottom: 1px solid #1a1a1a;
             position: relative;
+            box-sizing: border-box;
+        }
+
+        .hero .container {
+            width: 100%;
         }
 
         /* Padrão sutil de teia/grid ao fundo */
@@ -174,47 +182,216 @@
             opacity: 0.5;
         }
 
+        .hero-flex {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 100px;
+            flex-wrap: wrap;
+        }
+
         .hero-content {
-            max-width: 800px;
+            flex: 1 1 480px;
+            max-width: 560px;
         }
 
         .hero-tag {
-            font-size: 0.85rem;
+            font-size: 0.75rem;
             text-transform: uppercase;
-            letter-spacing: 3px;
-            color: #888888;
-            margin-bottom: 20px;
+            letter-spacing: 2.5px;
+            color: #999999;
+            margin-bottom: 24px;
             display: inline-block;
+            border: 1px solid #262626;
+            border-radius: 999px;
+            padding: 7px 16px;
         }
 
         .hero-title {
-            font-size: 2.8rem;
-            line-height: 1.3;
+            font-size: 4rem;
+            line-height: 1.1;
             font-weight: 800;
-            letter-spacing: -0.5px;
-            margin-bottom: 30px;
+            letter-spacing: -1.5px;
+            margin-bottom: 22px;
         }
 
         .hero-title span {
+            color: #ff3b3b;
+            text-shadow: 0 0 18px rgba(255, 59, 59, 0.35);
+        }
+
+        .hero-sub {
+            color: #999999;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            max-width: 480px;
+            margin-bottom: 36px;
+        }
+
+        .hero-stats-row {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat-card {
+            border: 1px solid #222222;
+            border-radius: 10px;
+            padding: 16px 20px;
+            background-color: #0d0d0d;
+        }
+
+        .hero-stat-num {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #ff3b3b;
+            text-shadow: 0 0 6px rgba(255, 59, 59, 0.4);
+            letter-spacing: -0.5px;
+        }
+
+        .hero-stat-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
             color: #888888;
+            margin-top: 4px;
+        }
+
+        .narrator-note-hero {
+            font-style: italic;
+            font-size: 0.8rem;
+            color: #555555;
+            margin-bottom: 34px;
+            letter-spacing: 0.3px;
+        }
+
+        .narrator-note-hero .attribution {
+            font-style: normal;
+            color: #ff3b3b;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.72rem;
+            margin-left: 8px;
+            text-shadow: 0 0 6px rgba(255, 59, 59, 0.4);
+        }
+
+        .hero-cta-row {
+            display: flex;
+            align-items: center;
+            gap: 26px;
+            flex-wrap: wrap;
         }
 
         .cta-button {
-            display: inline-block;
-            background-color: #ffffff;
-            color: #000000;
-            padding: 14px 28px;
-            font-weight: 600;
-            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #ff3b3b;
+            color: #0a0a0a;
+            padding: 15px 26px;
+            font-weight: 700;
+            font-size: 0.85rem;
             letter-spacing: 0.5px;
-            border: 1px solid #ffffff;
+            border: 1px solid #ff3b3b;
+            border-radius: 999px;
             cursor: pointer;
             transition: all 0.3s ease;
+            box-shadow: 0 0 18px rgba(255, 59, 59, 0.35);
         }
 
         .cta-button:hover {
             background-color: transparent;
+            color: #ff3b3b;
+            box-shadow: 0 0 24px rgba(255, 59, 59, 0.5);
+        }
+
+        .see-work-link {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #888888;
+            transition: color 0.3s ease;
+        }
+
+        .see-work-link:hover {
             color: #ffffff;
+        }
+
+        .hero-video-col {
+            flex: 1 1 400px;
+            max-width: 480px;
+        }
+
+        .video-card-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #999999;
+            margin-bottom: 12px;
+        }
+
+        .video-card-caption {
+            font-size: 0.85rem;
+            color: #888888;
+            line-height: 1.5;
+            margin-top: 14px;
+        }
+
+        .video-card {
+            background-color: #0d0d0d;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .video-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .video-card-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            overflow: hidden;
+            background-color: #222222;
+            flex-shrink: 0;
+        }
+
+        .video-card-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .vc-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .vc-sub {
+            font-size: 0.72rem;
+            color: #888888;
+        }
+
+        .video-caption-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 16px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #888888;
+        }
+
+        .live-dot {
+            color: #ff3b3b;
+            text-shadow: 0 0 6px rgba(255, 59, 59, 0.5);
         }
 
         /* TEXTURA HALFTONE ESTILO QUADRINHO */
@@ -264,8 +441,7 @@
 
         /* TRUSTED BY / CLIENTES */
         .trusted-section {
-            padding: 60px 0;
-            border-bottom: 1px solid #1a1a1a;
+            padding: 60px 0 20px 0;
         }
 
         .trusted-label {
@@ -401,7 +577,7 @@
 
         /* PORTFOLIO GRID */
         .portfolio-section {
-            padding: 80px 0;
+            padding: 20px 0 140px 0;
             border-bottom: 1px solid #1a1a1a;
         }
 
@@ -493,46 +669,175 @@
 
         /* CONTACT / FOOTER */
         footer {
-            padding: 100px 0 60px 0;
+            padding: 80px 0 100px 0;
+        }
+
+        .contact-card {
+            position: relative;
+            background-color: #0d0d0d;
+            border: 1px solid #1a1a1a;
+            border-radius: 28px;
+            padding: 80px 60px;
             text-align: center;
+            overflow: hidden;
         }
 
-        .footer-title {
-            font-size: 2rem;
-            font-weight: 700;
-            margin-bottom: 20px;
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 85% 15%, rgba(255, 59, 59, 0.16), transparent 60%);
+            pointer-events: none;
+            z-index: 0;
         }
 
-        .email-link {
-            font-size: 1.3rem;
-            color: #ffffff;
-            border-bottom: 1px solid #ffffff;
-            padding-bottom: 5px;
-            display: inline-block;
-            margin-bottom: 40px;
-            transition: color 0.3s ease, border-color 0.3s ease;
+        .contact-card > * {
+            position: relative;
+            z-index: 1;
         }
 
-        .email-link:hover {
-            color: #888888;
-            border-color: #888888;
+        .contact-label {
+            display: block;
+            color: #ff3b3b;
+            font-size: 0.8rem;
+            font-weight: 400;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+            text-shadow: 0 0 8px rgba(255, 59, 59, 0.4);
         }
 
-        .social-links {
+        .contact-heading {
+            font-size: 3.2rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 48px;
+        }
+
+        .contact-grid {
             display: flex;
+            gap: 32px;
             justify-content: center;
-            gap: 30px;
-            color: #444444;
-            font-size: 0.9rem;
+            flex-wrap: wrap;
+            max-width: 960px;
+            margin: 0 auto;
         }
 
-        .social-links a:hover {
+        .contact-item {
+            flex: 1 1 240px;
+            max-width: 290px;
+            background-color: #131313;
+            border: 1px solid #232323;
+            border-radius: 16px;
+            padding: 30px 24px;
+            text-decoration: none;
             color: #ffffff;
+            display: block;
+            transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-4px);
+            background-color: #ff3b3b;
+            border-color: #ff3b3b;
+            box-shadow: 0 0 22px rgba(255, 59, 59, 0.3);
+        }
+
+        .contact-item:hover .contact-item-label {
+            color: rgba(10, 10, 10, 0.6);
+        }
+
+        .contact-item:hover .contact-item-value,
+        .contact-item:hover .contact-icon {
+            color: #0a0a0a;
+        }
+
+        .contact-icon {
+            width: 22px;
+            height: 22px;
+            margin: 0 auto 14px auto;
+            color: #ffffff;
+            transition: color 0.3s ease;
+        }
+
+        .contact-icon svg {
+            width: 100%;
+            height: 100%;
+            fill: currentColor;
+        }
+
+        .contact-item-label {
+            font-size: 0.7rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #888888;
+            margin-bottom: 8px;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item-value {
+            font-size: 0.95rem;
+            font-weight: 700;
+            transition: color 0.3s ease;
+        }
+
+        @media (max-width: 600px) {
+            .contact-card { padding: 55px 24px; }
+            .contact-heading { font-size: 2.8rem; }
+        }
+
+        .footer-bar {
+            border-top: 1px solid #1a1a1a;
+            margin-top: 60px;
+            padding-top: 30px;
+        }
+
+        .footer-bar-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-logo {
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-size: 1.1rem;
+            color: #ff3b3b;
+            text-shadow: 0 0 8px rgba(255, 59, 59, 0.4);
+        }
+
+        .footer-right {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .footer-links a {
+            font-size: 0.85rem;
+            color: #888888;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #ff3b3b;
+        }
+
+        .footer-copyright {
+            font-size: 0.85rem;
+            color: #666666;
         }
 
         /* RESPONSIVIDADE */
         @media (max-width: 768px) {
-            .hero-title { font-size: 2rem; }
+            .hero-title { font-size: 2.4rem; }
             nav ul { display: none; } /* Simplificação para mobile */
             .trusted-names { gap: 25px; }
             .trusted-names span { font-size: 1.1rem; }
@@ -588,44 +893,45 @@
     </header>
 
     <section class="hero">
-        <div class="container">
+        <div class="container hero-flex">
             <div class="hero-content">
-                <span class="hero-tag">Available for Freelance</span>
                 <h1 class="hero-title">
-                    Video Editor with 1+ year of experience editing <span>long-form gaming content for YouTube channels with 10M+ combined views.</span>
+                    Edits that hook.<br><span>Views that grow.</span>
                 </h1>
-                <a href="https://x.com/DaikiEditor" target="_blank" rel="noopener" class="cta-button">DM ME ON X →</a>
-            </div>
-        </div>
-    </section>
+                <p class="hero-sub">Video editor for YouTube gaming channels. I turn raw footage into retention-driven, story-paced edits with 10M+ combined views delivered.</p>
 
-    <section class="stats-section halftone-bg">
-        <div class="container">
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <div class="stat-number stat-glow">10M+</div>
-                    <div class="stat-label">Total Views</div>
+                <div class="hero-stats-row">
+                    <div class="hero-stat-card">
+                        <div class="hero-stat-num">10M+</div>
+                        <div class="hero-stat-label">Views Generated</div>
+                    </div>
+                    <div class="hero-stat-card">
+                        <div class="hero-stat-num">40+</div>
+                        <div class="hero-stat-label">Videos, One Client</div>
+                    </div>
+                    <div class="hero-stat-card">
+                        <div class="hero-stat-num">1+</div>
+                        <div class="hero-stat-label">Year Experience</div>
+                    </div>
                 </div>
-                <div class="stat-card">
-                    <div class="stat-number stat-glow">40+</div>
-                    <div class="stat-label">Videos for a Single Client</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number stat-glow">1+</div>
-                    <div class="stat-label">Year of Experience</div>
-                </div>
-            </div>
-            <p class="narrator-note">"With great power comes great responsibility."<span class="attribution">— Ben Parker</span></p>
-        </div>
-    </section>
 
-    <section id="showreel" class="showreel-section halftone-bg">
-        <div class="container">
-            <h2 class="section-title">// Client Spotlight</h2>
-            <div class="video-container border-spider">
-                <iframe width="90%" height="90%" src="https://www.youtube.com/embed/asSBUU-kBrA?si=Yhso6gZNSopbHpFQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <p class="narrator-note-hero">"With great power comes great responsibility."<span class="attribution">— Ben Parker</span></p>
+
+                <div class="hero-cta-row">
+                    <a href="https://x.com/DaikiEditor" target="_blank" rel="noopener" class="cta-button">● DM ME ON X →</a>
+                    <a href="#work" class="see-work-link">↓ SEE THE WORK</a>
+                </div>
             </div>
-            <p style="color: #999999; font-size: 1.05rem; margin-top: 20px; max-width: 700px;">One of my favorite edits — a deep dive into my pacing and storytelling style for a client I've worked extensively with.</p>
+
+            <div class="hero-video-col" id="showreel">
+                <div class="video-card-label">Client Spotlight</div>
+                <div class="video-card border-spider">
+                    <div class="video-container">
+                        <iframe width="100%" height="100%" src="https://www.youtube.com/embed/asSBUU-kBrA?si=Yhso6gZNSopbHpFQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <p class="video-card-caption">A deep dive into my pacing and storytelling style for a client I've worked extensively with.</p>
+            </div>
         </div>
     </section>
 
@@ -791,14 +1097,51 @@
         </div>
     </section>
 
-    <footer id="contact" class="halftone-bg">
+    <footer id="contact">
         <div class="container">
-            <div class="footer-title">Let's build something epic.</div>
-            <a href="mailto:daiki.editor@gmail.com" class="email-link">daiki.editor@gmail.com</a>
-            
-            <div class="social-links">
-                <a href="https://x.com/DaikiEditor" target="_blank">Twitter / X</a>
-                <a href="#" onclick="copyDiscord(event)">Discord</a>
+            <div class="contact-card">
+                <span class="contact-label">CONTACT</span>
+                <h2 class="contact-heading">Let's build something epic.</h2>
+
+                <div class="contact-grid">
+                    <a href="https://x.com/DaikiEditor" target="_blank" class="contact-item">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24"><path d="M18.9 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.65h2.039L6.486 3.24H4.298Z"/></svg>
+                        </div>
+                        <div class="contact-item-label">DM ON X</div>
+                        <div class="contact-item-value">@DaikiEditor</div>
+                    </a>
+
+                    <a href="mailto:daiki.editor@gmail.com" class="contact-item">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13Zm2.2.5 7.8 6.2 7.8-6.2H4.2ZM4 7.4V18h16V7.4l-8 6.35L4 7.4Z"/></svg>
+                        </div>
+                        <div class="contact-item-label">EMAIL</div>
+                        <div class="contact-item-value">daiki.editor@gmail.com</div>
+                    </a>
+
+                    <a href="#" onclick="copyDiscord(event)" class="contact-item">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24"><path d="M20.317 4.369a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.09-.32 13.68.099 18.21a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.927 1.793 8.18 1.793 12.061 0a.073.073 0 0 1 .078.01c.12.099.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.076.076 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.001-3.03.077.077 0 0 0 .032-.055c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.331c-1.182 0-2.157-1.085-2.157-2.419 0-1.333.955-2.418 2.157-2.418 1.21 0 2.176 1.094 2.157 2.418 0 1.334-.956 2.419-2.157 2.419Zm7.974 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.418 2.157-2.418 1.21 0 2.176 1.094 2.157 2.418 0 1.334-.946 2.419-2.157 2.419Z"/></svg>
+                        </div>
+                        <div class="contact-item-label">DISCORD</div>
+                        <div class="contact-item-value">daikieditor</div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bar">
+            <div class="container footer-bar-inner">
+                <div class="footer-logo">DAIKI EDITOR</div>
+                <div class="footer-right">
+                    <div class="footer-links">
+                        <a href="mailto:daiki.editor@gmail.com">Email</a>
+                        <a href="https://x.com/DaikiEditor" target="_blank">Twitter</a>
+                        <a href="#" onclick="copyDiscord(event)">Discord</a>
+                    </div>
+                    <div class="footer-copyright">© 2026</div>
+                </div>
             </div>
         </div>
     </footer>
