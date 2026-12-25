@@ -1,1233 +1,538 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio | Video Editor</title>
-    <style>
-        /* CONFIGURAÇÕES GERAIS E PALETA (Preto, Branco, Cinza) */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(24px); }
-            to   { opacity: 1; transform: translateY(0); }
-        }
-
-        .hero-content {
-            animation: fadeInUp 0.9s ease both;
-        }
-
-        body {
-            background-color: #0a0a0a;
-            color: #ffffff;
-            overflow-x: hidden;
-            position: relative;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        /* Linhas finas inspiradas em quadrinhos/teias minimalistas */
-        .border-spider {
-            border: 1px solid #222222;
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* HEADER / NAVBAR */
-        header {
-            padding: 30px 0;
-            border-bottom: 1px solid #1a1a1a;
-        }
-
-        .nav-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo-area {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .avatar-placeholder {
-            width: 45px;
-            height: 45px;
-            background-color: #222222;
-            border-radius: 50%;
-            border: 1px solid #444444;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 10px;
-            color: #888888;
-            overflow: hidden;
-        }
-
-        .avatar-placeholder img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .logo-text {
-            font-weight: 700;
-            letter-spacing: 1px;
-            font-size: 1.1rem;
-            position: relative;
-            display: inline-block;
-            padding: 6px 0 8px 0;
-        }
-
-        .logo-editor {
-            color: #ff3b3b;
-            text-shadow: 0 0 8px rgba(255, 59, 59, 0.6), 0 0 18px rgba(255, 59, 59, 0.3);
-        }
-
-        .logo-timeline-track {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 1px;
-            background-color: #2a2a2a;
-        }
-
-        .logo-playhead {
-            position: absolute;
-            top: -2px;
-            left: 0;
-            width: 10px;
-            height: 8px;
-            background-color: #ff3b3b;
-            clip-path: polygon(0 0, 100% 0, 50% 100%);
-            box-shadow: 0 0 8px rgba(255, 59, 59, 0.8);
-            transform: translateX(-50%);
-            animation: scrub 4.5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-            z-index: 2;
-        }
-
-        .logo-playhead::after {
-            content: '';
-            position: absolute;
-            top: 8px;
-            left: 50%;
-            width: 1px;
-            height: 26px;
-            background-color: rgba(255, 59, 59, 0.45);
-            transform: translateX(-50%);
-        }
-
-        @keyframes scrub {
-            0%   { left: 0%; }
-            45%  { left: 100%; }
-            50%  { left: 100%; }
-            95%  { left: 0%; }
-            100% { left: 0%; }
-        }
-
-        nav ul {
-            display: flex;
-            gap: 30px;
-            list-style: none;
-            font-size: 0.9rem;
-            color: #888888;
-        }
-
-        nav ul li a:hover {
-            color: #ffffff;
-            transition: color 0.3s ease;
-        }
-
-        /* HERO SECTION (Abaixo do Header) */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            padding: 120px 0;
-            border-bottom: 1px solid #1a1a1a;
-            position: relative;
-            box-sizing: border-box;
-        }
-
-        .hero .container {
-            width: 100%;
-        }
-
-        /* Padrão sutil de teia/grid ao fundo */
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background-image: linear-gradient(to right, #111 1px, transparent 1px), linear-gradient(to bottom, #111 1px, transparent 1px);
-            background-size: 40px 40px;
-            z-index: -1;
-            opacity: 0.5;
-        }
-
-        .hero-flex {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 100px;
-            flex-wrap: wrap;
-        }
-
-        .hero-content {
-            flex: 1 1 480px;
-            max-width: 560px;
-        }
-
-        .hero-tag {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 2.5px;
-            color: #999999;
-            margin-bottom: 24px;
-            display: inline-block;
-            border: 1px solid #262626;
-            border-radius: 999px;
-            padding: 7px 16px;
-        }
-
-        .hero-title {
-            font-size: 4rem;
-            line-height: 1.1;
-            font-weight: 800;
-            letter-spacing: -1.5px;
-            margin-bottom: 22px;
-        }
-
-        .hero-title span {
-            color: #ff3b3b;
-            text-shadow: 0 0 18px rgba(255, 59, 59, 0.35);
-        }
-
-        .hero-sub {
-            color: #999999;
-            font-size: 1.05rem;
-            line-height: 1.6;
-            max-width: 480px;
-            margin-bottom: 36px;
-        }
-
-        .hero-stats-row {
-            display: flex;
-            gap: 14px;
-            margin-bottom: 28px;
-            flex-wrap: wrap;
-        }
-
-        .hero-stat-card {
-            border: 1px solid #222222;
-            border-radius: 10px;
-            padding: 16px 20px;
-            background-color: #0d0d0d;
-        }
-
-        .hero-stat-num {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: #ff3b3b;
-            text-shadow: 0 0 6px rgba(255, 59, 59, 0.4);
-            letter-spacing: -0.5px;
-        }
-
-        .hero-stat-label {
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            color: #888888;
-            margin-top: 4px;
-        }
-
-        .narrator-note-hero {
-            font-style: italic;
-            font-size: 0.8rem;
-            color: #555555;
-            margin-bottom: 34px;
-            letter-spacing: 0.3px;
-        }
-
-        .narrator-note-hero .attribution {
-            font-style: normal;
-            color: #ff3b3b;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-size: 0.72rem;
-            margin-left: 8px;
-            text-shadow: 0 0 6px rgba(255, 59, 59, 0.4);
-        }
-
-        .hero-cta-row {
-            display: flex;
-            align-items: center;
-            gap: 26px;
-            flex-wrap: wrap;
-        }
-
-        .cta-button {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background-color: #ff3b3b;
-            color: #0a0a0a;
-            padding: 15px 26px;
-            font-weight: 700;
-            font-size: 0.85rem;
-            letter-spacing: 0.5px;
-            border: 1px solid #ff3b3b;
-            border-radius: 999px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 0 18px rgba(255, 59, 59, 0.35);
-        }
-
-        .cta-button:hover {
-            background-color: transparent;
-            color: #ff3b3b;
-            box-shadow: 0 0 24px rgba(255, 59, 59, 0.5);
-        }
-
-        .see-work-link {
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: #888888;
-            transition: color 0.3s ease;
-        }
-
-        .see-work-link:hover {
-            color: #ffffff;
-        }
-
-        .hero-video-col {
-            flex: 1 1 400px;
-            max-width: 480px;
-        }
-
-        .video-card-label {
-            font-size: 0.8rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: #999999;
-            margin-bottom: 12px;
-        }
-
-        .video-card-caption {
-            font-size: 0.85rem;
-            color: #888888;
-            line-height: 1.5;
-            margin-top: 14px;
-        }
-
-        .video-card {
-            background-color: #0d0d0d;
-            border-radius: 16px;
-            overflow: hidden;
-        }
-
-        .video-card-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 14px 16px;
-            border-bottom: 1px solid #1a1a1a;
-        }
-
-        .video-card-avatar {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            overflow: hidden;
-            background-color: #222222;
-            flex-shrink: 0;
-        }
-
-        .video-card-avatar img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .vc-title {
-            font-size: 0.85rem;
-            font-weight: 700;
-        }
-
-        .vc-sub {
-            font-size: 0.72rem;
-            color: #888888;
-        }
-
-        .video-caption-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 16px;
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: #888888;
-        }
-
-        .live-dot {
-            color: #ff3b3b;
-            text-shadow: 0 0 6px rgba(255, 59, 59, 0.5);
-        }
-
-        /* TEXTURA HALFTONE ESTILO QUADRINHO */
-        .halftone-bg {
-            position: relative;
-        }
-
-        .halftone-bg::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background-image: radial-gradient(circle, rgba(255, 255, 255, 0.03) 1px, transparent 1.2px);
-            background-size: 16px 16px;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .halftone-bg > .container {
-            position: relative;
-            z-index: 1;
-        }
-
-        /* SHOWREEL SECTION */
-        .section-title {
-            font-size: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            color: #888888;
-            margin-bottom: 40px;
-        }
-
-        .showreel-section {
-            padding: 80px 0;
-            border-bottom: 1px solid #1a1a1a;
-        }
-
-        .video-container {
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            background-color: #121212;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #444444;
-            position: relative;
-        }
-
-        /* TRUSTED BY / CLIENTES */
-        .trusted-section {
-            padding: 60px 0 20px 0;
-        }
-
-        .trusted-label {
-            font-size: 0.95rem;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            color: #666666;
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .trusted-names {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            align-items: center;
-            gap: 50px;
-        }
-
-        .trusted-names span {
-            font-size: 1.4rem;
-            font-weight: 700;
-            color: #555555;
-            letter-spacing: 1px;
-            cursor: pointer;
-            transition: color 0.3s ease, text-shadow 0.3s ease;
-        }
-
-        .trusted-names span:hover {
-            color: #ff3b3b;
-            text-shadow: 0 0 10px rgba(255, 59, 59, 0.7), 0 0 24px rgba(255, 59, 59, 0.4);
-        }
-
-        .trusted-names span.active-filter {
-            color: #ff3b3b;
-            text-shadow: 0 0 10px rgba(255, 59, 59, 0.7), 0 0 24px rgba(255, 59, 59, 0.4);
-        }
-
-        .trusted-names span:hover {
-            color: #ffffff;
-        }
-
-        /* STATS */
-        .stats-section {
-            padding: 70px 0;
-            border-bottom: 1px solid #1a1a1a;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 25px;
-        }
-
-        .stat-card {
-            position: relative;
-            text-align: center;
-            padding: 45px 20px;
-            border-radius: 16px;
-            background-color: #0d0d0d;
-            border: 1px solid #222222;
-            overflow: hidden;
-            cursor: default;
-            transition: transform 0.35s ease, border-color 0.35s ease;
-        }
-
-        .stat-card::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 140%;
-            height: 140%;
-            background: radial-gradient(circle, rgba(255, 59, 59, 0.28) 0%, rgba(255, 59, 59, 0) 65%);
-            transform: translate(-50%, -50%);
-            opacity: 0;
-            transition: opacity 0.4s ease;
-            pointer-events: none;
-        }
-
-        .stat-card:hover {
-            transform: translateY(-8px);
-            border-color: rgba(255, 59, 59, 0.35);
-        }
-
-        .stat-card:hover::before {
-            opacity: 1;
-        }
-
-        .stat-card > * {
-            position: relative;
-            z-index: 1;
-        }
-
-        .stat-number {
-            font-size: 2.6rem;
-            font-weight: 800;
-            letter-spacing: -1px;
-            margin-bottom: 8px;
-        }
-
-        .stat-glow {
-            color: #ff3b3b;
-            text-shadow: 0 0 6px rgba(255, 59, 59, 0.45), 0 0 14px rgba(255, 59, 59, 0.25);
-        }
-
-        .narrator-note {
-            text-align: right;
-            font-style: italic;
-            font-size: 0.8rem;
-            color: #555555;
-            margin-top: 25px;
-            letter-spacing: 0.3px;
-        }
-
-        .narrator-note .attribution {
-            display: block;
-            margin-top: 4px;
-            font-style: normal;
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: #ff3b3b;
-            text-shadow: 0 0 6px rgba(255, 59, 59, 0.4);
-        }
-
-        .stat-label {
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: #888888;
-        }
-
-        /* PORTFOLIO GRID */
-        .portfolio-section {
-            padding: 20px 0 140px 0;
-            border-bottom: 1px solid #1a1a1a;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-
-        .grid-item {
-            background-color: #0d0d0d;
-            border-radius: 14px;
-            overflow: hidden;
-            position: relative;
-            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
-        }
-
-        .grid-item::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 130%;
-            height: 130%;
-            background: radial-gradient(circle, rgba(255, 59, 59, 0.22) 0%, rgba(255, 59, 59, 0) 65%);
-            transform: translate(-50%, -50%);
-            opacity: 0;
-            transition: opacity 0.4s ease;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .grid-item:hover {
-            transform: translateY(-8px);
-            border-color: rgba(255, 59, 59, 0.3);
-        }
-
-        .grid-item:hover::after {
-            opacity: 1;
-        }
-
-        .grid-item > * {
-            position: relative;
-            z-index: 1;
-        }
-
-        .thumbnail-placeholder {
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            background-color: #161616;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #444444;
-            filter: grayscale(100%);
-            transition: filter 0.3s ease;
-        }
-
-        .grid-item:hover .thumbnail-placeholder {
-            filter: grayscale(0%);
-        }
-
-        .item-info {
-            padding: 20px;
-            border-top: none;
-        }
-
-        .item-category {
-            font-size: 0.75rem;
-            color: #888888;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 5px;
-        }
-
-
-.thumbnail-placeholder img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    }
-
-
-        .item-title {
-            font-size: 1.1rem;
-            font-weight: 600;
-        }
-
-        /* CONTACT / FOOTER */
-        footer {
-            padding: 80px 0 100px 0;
-        }
-
-        .contact-card {
-            position: relative;
-            background-color: #0d0d0d;
-            border: 1px solid #1a1a1a;
-            border-radius: 28px;
-            padding: 80px 60px;
-            text-align: center;
-            overflow: hidden;
-        }
-
-        .contact-card::before {
-            content: '';
-            position: absolute;
-            top: 0; right: 0; width: 100%; height: 100%;
-            background: radial-gradient(circle at 85% 15%, rgba(255, 59, 59, 0.16), transparent 60%);
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .contact-card > * {
-            position: relative;
-            z-index: 1;
-        }
-
-        .contact-label {
-            display: block;
-            color: #ff3b3b;
-            font-size: 0.8rem;
-            font-weight: 400;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            margin-bottom: 18px;
-            text-shadow: 0 0 8px rgba(255, 59, 59, 0.4);
-        }
-
-        .contact-heading {
-            font-size: 3.2rem;
-            font-weight: 800;
-            letter-spacing: -1px;
-            margin-bottom: 48px;
-        }
-
-        .contact-grid {
-            display: flex;
-            gap: 32px;
-            justify-content: center;
-            flex-wrap: wrap;
-            max-width: 960px;
-            margin: 0 auto;
-        }
-
-        .contact-item {
-            flex: 1 1 240px;
-            max-width: 290px;
-            background-color: #131313;
-            border: 1px solid #232323;
-            border-radius: 16px;
-            padding: 30px 24px;
-            text-decoration: none;
-            color: #ffffff;
-            display: block;
-            transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .contact-item:hover {
-            transform: translateY(-4px);
-            background-color: #ff3b3b;
-            border-color: #ff3b3b;
-            box-shadow: 0 0 22px rgba(255, 59, 59, 0.3);
-        }
-
-        .contact-item:hover .contact-item-label {
-            color: rgba(10, 10, 10, 0.6);
-        }
-
-        .contact-item:hover .contact-item-value,
-        .contact-item:hover .contact-icon {
-            color: #0a0a0a;
-        }
-
-        .contact-icon {
-            width: 22px;
-            height: 22px;
-            margin: 0 auto 14px auto;
-            color: #ffffff;
-            transition: color 0.3s ease;
-        }
-
-        .contact-icon svg {
-            width: 100%;
-            height: 100%;
-            fill: currentColor;
-        }
-
-        .contact-item-label {
-            font-size: 0.7rem;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            color: #888888;
-            margin-bottom: 8px;
-            transition: color 0.3s ease;
-        }
-
-        .contact-item-value {
-            font-size: 0.95rem;
-            font-weight: 700;
-            transition: color 0.3s ease;
-        }
-
-        @media (max-width: 600px) {
-            .contact-card { padding: 55px 24px; }
-            .contact-heading { font-size: 2.8rem; }
-        }
-
-        .footer-bar {
-            border-top: 1px solid #1a1a1a;
-            margin-top: 60px;
-            padding-top: 30px;
-        }
-
-        .footer-bar-inner {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 16px;
-        }
-
-        .footer-logo {
-            font-weight: 700;
-            letter-spacing: 1px;
-            font-size: 1.1rem;
-            color: #ff3b3b;
-            text-shadow: 0 0 8px rgba(255, 59, 59, 0.4);
-        }
-
-        .footer-right {
-            display: flex;
-            align-items: center;
-            gap: 28px;
-            flex-wrap: wrap;
-        }
-
-        .footer-links {
-            display: flex;
-            gap: 28px;
-        }
-
-        .footer-links a {
-            font-size: 0.85rem;
-            color: #888888;
-            transition: color 0.3s ease;
-        }
-
-        .footer-links a:hover {
-            color: #ff3b3b;
-        }
-
-        .footer-copyright {
-            font-size: 0.85rem;
-            color: #666666;
-        }
-
-        /* RESPONSIVIDADE */
-        @media (max-width: 768px) {
-            .hero-title { font-size: 2.4rem; }
-            nav ul { display: none; } /* Simplificação para mobile */
-            .trusted-names { gap: 25px; }
-            .trusted-names span { font-size: 1.1rem; }
-            .stats-grid { grid-template-columns: 1fr; }
-        }
-
-        /* TOAST DE "COPIADO" */
-        .copy-toast {
-            position: fixed;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%) translateY(20px);
-            background-color: #ffffff;
-            color: #000000;
-            padding: 12px 24px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-            border-radius: 4px;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s ease, transform 0.3s ease;
-            z-index: 1000;
-        }
-
-        .copy-toast.show {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daiki Editor | Video Editor</title>
+<meta name="description" content="Video editor for YouTube gaming channels. Retention-driven, story-paced edits with 10M+ combined views delivered.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230a0a0b%22/%3E%3Cg fill=%22%23ff3b3b%22 stroke=%22%23ff3b3b%22%3E%3Cpath d=%22M27 27L16 20 14 7M26 31L11 29 5 18M26 35L11 38 6 50M28 38L18 46 18 58M37 27L48 20 50 7M38 31L53 29 59 18M38 35L53 38 58 50M36 38L46 46 46 58%22 fill=%22none%22 stroke-width=%224.2%22 stroke-linejoin=%22miter%22 stroke-linecap=%22round%22/%3E%3Cpath stroke=%22none%22 d=%22M32 16l6 6-1 8 5 9-10 18-10-18 5-9-1-8z%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Walter+Turncoat&display=swap" rel="stylesheet">
+<style>
+/* ---------- CORES: mude aqui e o site todo acompanha ---------- */
+:root{
+  color-scheme:dark;
+  --bg:#0a0a0b; --s1:#121213; --s2:#1a1a1c; --s3:#262628;
+  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.15);
+  --tx:#f5f5f6; --mu:#aeaeb4; --red:#ff3b3b;
+  --ease:cubic-bezier(.22,1,.36,1); --spring:cubic-bezier(.34,1.36,.64,1);
+}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+::selection{background:var(--red);color:#000}
+.wrap{position:relative;z-index:1;width:min(1180px,100% - 40px);margin-inline:auto}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+h2{font-size:clamp(36px,4.1vw,50px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+
+/* ---------- TOPO ---------- */
+.top{position:relative;overflow:hidden;background:radial-gradient(900px 560px at 92% 0,#ff3b3b1c,transparent 70%)}
+.top .web{-webkit-mask:linear-gradient(#000 88%,transparent);mask:linear-gradient(#000 88%,transparent)}
+/* coisas presas na teia: o script move junto com os fios */
+.stuck{position:relative;z-index:2;will-change:transform;-webkit-user-select:none;user-select:none}
+.stuck img{-webkit-user-drag:none}
+header{padding:26px 0}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{width:48px;height:48px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px var(--line2)}
+/* sentido aranha: ondinhas em volta da cabeça, como nos quadrinhos; só com o mouse em cima do logo */
+.face{position:relative;flex:none}
+.face svg{position:absolute;left:-28px;top:-28px;width:104px;height:104px;overflow:visible;pointer-events:none;fill:none;stroke:var(--red);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .25s}
+.face path:nth-child(even){stroke:var(--tx);stroke-width:1.8}
+.face path{stroke-dasharray:1 1.3}
+.brand:hover svg,.brand:focus-visible svg{opacity:1}
+.brand:hover path,.brand:focus-visible path{animation:sense 1.15s var(--d) ease-in-out infinite backwards}
+@keyframes sense{0%{stroke-dashoffset:1.15}28%,72%{stroke-dashoffset:0}100%{stroke-dashoffset:-1.15}}
+.name{position:relative;font-weight:700;font-size:18px;letter-spacing:.6px;line-height:1.3;padding:11px 0 2px}
+.name b{color:var(--red);font-weight:700}
+/* a agulha da timeline correndo em cima do nome */
+.name i{position:absolute;z-index:1;top:0;left:0;width:11px;height:9px;margin-left:-5.5px;background:var(--red);clip-path:polygon(0 0,100% 0,50% 100%);animation:scrub 5s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes scrub{45%,50%{left:100%}95%,100%{left:0}}
+header .btn{height:46px;padding:0 24px}
+
+/* ---------- ABERTURA ---------- */
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;min-height:min(760px,calc(100svh - 101px));padding-block:56px 84px}
+h1{font-size:clamp(42px,5.5vw,70px);line-height:1.06;font-weight:800;letter-spacing:-.035em}
+h1 span{display:block;padding-bottom:.12em;color:var(--red)}
+/* "hook" num papel colado com fita, mesmo papel da frase do Ben Parker */
+.note{position:relative;z-index:1;display:inline-block;margin:-.1em 0 -.02em .06em;padding:.1em .3em .2em;color:#15100e;font:400 .84em/1 "Walter Turncoat","Comic Sans MS",cursive;letter-spacing:0;-webkit-text-stroke:.024em;rotate:-4deg}
+.note::before{content:"";position:absolute;z-index:-1;inset:0;filter:url(#rough);
+  background:radial-gradient(circle,#d9a77a8c 24%,transparent 30%) 0 0/5px 5px,radial-gradient(circle,#d9a77a8c 24%,transparent 30%) 2.5px 2.5px/5px 5px,#f3e6c4;
+  box-shadow:-3px 3px 0 #e0141c,1.5px -1px 0 #8fd9cf}
+.note::after{content:"";position:absolute;right:-.36em;top:-.02em;width:.98em;height:.27em;background:#ff3b3bd9;transform:rotate(40deg);
+  clip-path:polygon(0 0,3% 25%,0 50%,3% 75%,0 100%,100% 100%,97% 75%,100% 50%,97% 25%,100% 0)}
+.ink{position:absolute;overflow:visible;fill:none;stroke:#e0141c;stroke-linecap:round;stroke-linejoin:round}
+.ink path{vector-effect:non-scaling-stroke}
+.note .ink{left:.32em;right:.3em;bottom:.07em;width:calc(100% - .62em);height:.15em;stroke-width:2.6}
+.ink path{stroke-dasharray:1;animation:ink .7s .45s var(--ease) backwards}
+@keyframes ink{from{stroke-dashoffset:1}}
+/* faíscas do clique, três em cada canto (o script cria e apaga) */
+.spark{position:absolute;z-index:3;width:var(--l);height:4px;margin-top:-2px;border-radius:4px;background:var(--c);transform-origin:0 50%;pointer-events:none}
+.sub{color:var(--mu);font-size:18px;max-width:30em;margin:16px 0 30px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.stats div{flex:1 1 0;padding:16px 18px;border-radius:14px;background:linear-gradient(180deg,var(--s1),#0d0d0e);border:1px solid var(--line)}
+.stats b{display:block;font-size:26px;line-height:1.2;font-weight:700;letter-spacing:-.8px;color:var(--red)}
+.stats span{font-size:14px;color:var(--mu);white-space:nowrap}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 26px;border-radius:99px;font-weight:650;background:var(--red);color:#140203;transition:background .2s,color .2s,transform .25s var(--ease)}
+.btn svg{width:17px;height:17px;fill:currentColor}
+.btn:hover{background:#fff;color:#000;transform:translateY(-2px)}
+.btn.alt{background:var(--bg);color:var(--tx);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+.btn.alt:hover{background:#fff;color:#000}
+
+/* vídeo em destaque */
+.spot{background:var(--s1);border:1px solid var(--line2);border-radius:26px;padding:20px 20px 22px;box-shadow:0 14px 40px #0005}
+.lbl{font-size:16px;font-weight:600;margin-bottom:14px}
+/* views: etiqueta discreta no canto da capa */
+.views svg{width:14px;height:14px;fill:currentColor;opacity:.8}
+.views{display:flex;align-items:center;gap:5px;position:absolute;right:10px;bottom:10px;padding:3px 9px;border-radius:8px;background:#0a0a0bd1;color:var(--tx);font-size:13.5px;font-weight:600;line-height:1.45;pointer-events:none}
+.screen{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border-radius:18px;overflow:hidden;background:var(--s2);}
+.screen img,.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;transition:transform .6s var(--ease)}
+.screen:hover img{transform:scale(1.03)}
+.play{position:absolute;inset:0;margin:auto;width:70px;height:70px;border-radius:50%;background:var(--red);display:grid;place-items:center;transition:transform .35s var(--spring)}
+.play svg{width:25px;fill:#fff;margin-left:4px}
+.screen:hover .play{transform:scale(1.1)}
+/* frase presa na teia */
+/* legenda de quadrinho: papel creme com retícula, borda irregular e impressão fora de registro */
+.quote{display:inline-block;margin:38px 0 0;padding:11px 15px 10px;white-space:nowrap;color:#15100e;font:400 14px/1.35 "Walter Turncoat","Comic Sans MS",cursive;text-transform:uppercase;letter-spacing:.2px;-webkit-text-stroke:.35px;cursor:grab}
+.quote:active{cursor:grabbing}
+.quote::before{content:"";position:absolute;z-index:-1;inset:0;filter:url(#rough);
+  background:radial-gradient(circle,#d9a77a8c 24%,transparent 30%) 0 0/5px 5px,radial-gradient(circle,#d9a77a8c 24%,transparent 30%) 2.5px 2.5px/5px 5px,#f3e6c4;
+  box-shadow:-3px 3px 0 #e0141c,1.5px -1px 0 #8fd9cf}
+.quote em{display:inline-block;font-style:normal;transform:skewX(-13deg);-webkit-text-stroke:1px;letter-spacing:.5px;margin:0 .12em}
+.quote cite{position:absolute;right:14px;bottom:-12px;padding:1px 9px 0;background:var(--red);color:#fff;font-style:normal;font-size:12px;line-height:1.5;-webkit-text-stroke:.2px;transform:rotate(-2deg)}
+.cap{color:var(--mu);font-size:16px;line-height:1.5;margin-top:16px}
+
+/* ---------- TRABALHOS ---------- */
+.work{position:relative;overflow:hidden;padding:84px 0 100px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;margin:26px 0 30px}
+.kind{display:flex;gap:12px}
+.kind .btn{height:50px;padding:0 24px}
+.kind svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2}
+.soon{width:100%;padding:84px 20px;border:1px solid var(--line);border-radius:18px;background:var(--s1);text-align:center;color:var(--mu)}
+.soon b{display:block;color:var(--tx);font-size:20px;font-weight:650;letter-spacing:-.3px}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
+/* a área do mouse (.card) fica parada e só o .in sobe: por isso o movimento não treme */
+.card{flex:0 0 calc((100% - 48px)/3);display:flex;animation:rise .5s var(--ease) backwards;animation-delay:calc(var(--i)*35ms)}
+.in{flex:1;position:relative;background:linear-gradient(180deg,var(--s1),#0d0d0e);border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 0 0 #ff3b3b00;transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--s2)}
+.thumb img{width:100%;height:100%;object-fit:cover;filter:saturate(.8) brightness(.86);transition:filter .6s var(--ease),transform .9s var(--ease)}
+.card:hover .in,.card:focus-visible .in{transform:translateY(-10px);box-shadow:0 0 0 1px #ff3b3b8c,0 22px 50px -12px #ff3b3b4d}
+.card:hover img,.card:focus-visible img{filter:none;transform:scale(1.045)}
+@media (hover:none){.thumb img{filter:none}}
+.card.short{flex-basis:calc((100% - 72px)/4)}.short .thumb{aspect-ratio:9/16}
+.info{padding:16px 20px 19px}
+.info small{display:block;font-size:15px;color:var(--mu);margin-bottom:3px}
+.info strong{display:block;font-size:17.5px;font-weight:600;line-height:1.38;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- CONTATO ---------- */
+.contact{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:28px;background:var(--s1);padding:96px 48px 92px;text-align:center}
+.contact>:not(canvas){position:relative;z-index:1}
+.contact h2{margin-bottom:52px;font-size:clamp(38px,4.7vw,58px);line-height:1.25}
+.note.left{margin:-.1em .1em 0 .16em;rotate:3.5deg}
+.note.left::after{right:auto;left:-.36em;transform:rotate(-40deg)}
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:960px;margin-inline:auto}
+.way{display:block;width:100%;background:#0d0d0ef2;border:1px solid var(--line2);border-radius:18px;padding:26px 18px;text-align:center;transition:background .2s,color .2s,transform .35s var(--ease)}
+.way svg{display:block;width:24px;height:24px;fill:currentColor;margin:0 auto 12px}
+.way span{display:block;font-size:15px;color:var(--mu);transition:color .2s}
+.way b{font-weight:650;overflow-wrap:anywhere}
+.way:hover{background:var(--red);color:#140203;transform:translateY(-4px)}.way:hover span{color:#3d0508}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:14px 28px;flex-wrap:wrap;padding-block:40px;font-size:16px;color:var(--mu)}
+.foot b{color:var(--red);letter-spacing:.6px}
+.foot div{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.foot a:hover,.foot button:hover{color:var(--red)}.foot button{padding:0}
+
+/* player dentro do site */
+.player{width:min(1100px,100vw - 32px,(100dvh - 150px)*16/9);max-width:none;margin:auto;padding:14px;border:1px solid var(--line2);border-radius:24px;background:var(--s1);color:var(--tx);box-shadow:0 40px 120px #000}
+.player.short{width:min(420px,100vw - 32px,(100dvh - 150px)*9/16)}
+.player[open]{animation:open .4s var(--ease)}
+.player::backdrop{background:#050506d9;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.player .screen.tall{aspect-ratio:9/16}
+.player header{display:flex;align-items:center;gap:14px;padding:0 0 12px 8px}
+.player strong{flex:1;min-width:0;font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player header button{flex:none;width:40px;height:40px;border-radius:50%;background:var(--s3);display:grid;place-items:center;transition:background .2s,color .2s}
+.player header button:hover{background:var(--red);color:#140203}
+.player header svg{width:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+@keyframes open{from{opacity:0;transform:translateY(18px) scale(.96)}}
+
+.toast{max-width:calc(100vw - 32px);text-align:center;position:fixed;z-index:9;left:50%;bottom:26px;translate:-50% 16px;background:#fff;color:#000;border-radius:12px;padding:11px 18px;font-weight:600;font-size:16px;opacity:0;pointer-events:none;transition:.3s var(--ease)}
+.toast.show{opacity:1;translate:-50% 0}
+
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;gap:52px;min-height:0;padding-block:36px 64px}
+  .card,.card.short{flex-basis:calc((100% - 24px)/2)}
+}
+@media (max-width:900px){.contact{padding-inline:22px}.way{padding-inline:8px}}
+@media (max-width:640px){
+  header{padding:18px 0}header .btn{flex:none;height:42px;padding:0 18px;font-size:16px}
+  .stats{gap:8px}.stats div{padding:13px 12px}.stats b{font-size:23px}.stats span{white-space:normal;display:block;line-height:1.3}
+  .btn{flex:1 1 auto;justify-content:center;padding:0 18px}
+  .work{padding:60px 0 72px}
+  .card{flex-basis:100%}.card.short{flex-basis:calc((100% - 14px)/2)}.grid:has(.short){gap:14px}
+  .bar{align-items:stretch;flex-direction:column;margin:22px 0 24px}
+  .note .ink{stroke-width:1.9}
+  .quote{margin:32px 0 0 4px;font-size:14px;padding:11px 14px 12px;white-space:normal}
+  .contact{padding:56px 20px;border-radius:22px}.ways{grid-template-columns:1fr}
+  .way{display:grid;grid-template-columns:auto 1fr;gap:0 16px;text-align:left;padding:18px 20px;align-items:center}.way svg{grid-row:span 2;margin:0}
+}
+</style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough" x="-3%" y="-15%" width="106%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation=".35"/></filter></svg>
 
-    <header>
-        <div class="container nav-container">
-            <div class="logo-area">
-                <div class="avatar-placeholder">
-                    <img src="terno.jpg" alt="Logo">
-                </div>
-                <div class="logo-text">DAIKI <span class="logo-editor">EDITOR</span>
-                    <div class="logo-timeline-track"></div>
-                    <div class="logo-playhead"></div>
-                </div>
-            </div>
-            <nav>
-                <ul>
-                    <li><a href="#showreel">Spotlight</a></li>
-                    <li><a href="#work">Selected Work</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+<div class="top" id="top">
+  <canvas class="dots" data-corner="1"></canvas>
+  <canvas class="web" data-cx="1.05" data-cy="-.07" data-n="32"></canvas>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="#top"><span class="face"><img src="terno.jpg" alt="" width="48" height="48"><svg viewBox="-52 -52 104 104" aria-hidden="true"><path pathLength="1" style="--d:135ms" transform="rotate(-204)" d="M31 0q2.5 -5 5 0t5 0t5 0t4 0"/><path pathLength="1" style="--d:90ms" transform="rotate(-178)" d="M31 0q2.5 -5 5 0t5 0t5 0"/><path pathLength="1" style="--d:45ms" transform="rotate(-152)" d="M31 0q2.5 -5 5 0t5 0t5 0t4 0"/><path pathLength="1" style="--d:0ms" transform="rotate(-126)" d="M31 0q2.5 -5 5 0t5 0t5 0"/><path pathLength="1" style="--d:45ms" transform="rotate(-100)" d="M31 0q2.5 -5 5 0t5 0t5 0t4 0"/><path pathLength="1" style="--d:90ms" transform="rotate(-74)" d="M31 0q2.5 -5 5 0t5 0t5 0"/><path pathLength="1" style="--d:135ms" transform="rotate(-48)" d="M31 0q2.5 -5 5 0t5 0t5 0t4 0"/></svg></span><span class="name">DAIKI <b>EDITOR</b><i></i></span></a>
+      <nav aria-label="Main"><a class="btn alt" href="#contact">Contact</a></nav>
+    </div>
+  </header>
+  <main class="wrap hero">
+    <div>
+      <h1>Edits that <em class="note">hook.<svg class="ink" viewBox="0 0 120 16" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 8C28 3 78 2 117 5C84 6 44 8 20 13C48 10 78 9 104 11"/></svg></em><span>Views that grow.</span></h1>
+      <p class="sub">Video editor for YouTube gaming channels. I turn raw footage into retention-driven, story-paced edits with 10M+ combined views delivered.</p>
+      <div class="stats">
+        <div><b>10M+</b><span>Views generated</span></div>
+        <div><b>40+</b><span>Videos, one client</span></div>
+        <div><b>2+</b><span>Years experience</span></div>
+      </div>
+      <div class="cta">
+        <a class="btn" href="https://x.com/DaikiEditor" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.65h2.039L6.486 3.24H4.298Z"/></svg>DM me on X</a>
+        <a class="btn alt" href="#work">See the work</a>
+      </div>
+      <blockquote class="quote stuck">With great power comes great <em>responsibility.</em><cite>Ben Parker</cite></blockquote>
+    </div>
+    <div class="spot" id="showreel">
+      <p class="lbl">Client Spotlight</p>
+      <button class="screen" id="spot" data-id="asSBUU-kBrA" aria-label="Play the client spotlight video">
+        <img data-yt="asSBUU-kBrA" alt=""><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5v19L21 12z"/></svg></span>
+      <span class="views" title="Views"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C6.5 5 2.700 9 1.500 12c1.200 3 5 7 10.500 7s9.300-4 10.500-7C21.300 9 17.500 5 12 5zm0 11.200a4.200 4.200 0 110-8.400 4.200 4.200 0 010 8.400zm0-2.200a2 2 0 100-4 2 2 0 000 4z"/></svg>814K+</span></button>
+      <p class="cap">A deep dive into my pacing and storytelling style for a client I've worked extensively with.</p>
+    </div>
+  </main>
+</div>
 
-    <section class="hero">
-        <div class="container hero-flex">
-            <div class="hero-content">
-                <h1 class="hero-title">
-                    Edits that hook.<br><span>Views that grow.</span>
-                </h1>
-                <p class="hero-sub">Video editor for YouTube gaming channels. I turn raw footage into retention-driven, story-paced edits with 10M+ combined views delivered.</p>
+<section class="work" id="work">
+  <div class="wrap">
+    <h2>Selected Work</h2>
+    <div class="bar">
+      <div class="kind" id="kind" role="group" aria-label="Video format">
+        <button class="btn" type="button" data-k="long"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5.5" width="20" height="13" rx="3"/></svg>Long</button>
+        <button class="btn" type="button" data-k="shorts"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/></svg>Shorts</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
 
-                <div class="hero-stats-row">
-                    <div class="hero-stat-card">
-                        <div class="hero-stat-num">10M+</div>
-                        <div class="hero-stat-label">Views Generated</div>
-                    </div>
-                    <div class="hero-stat-card">
-                        <div class="hero-stat-num">40+</div>
-                        <div class="hero-stat-label">Videos, One Client</div>
-                    </div>
-                    <div class="hero-stat-card">
-                        <div class="hero-stat-num">1+</div>
-                        <div class="hero-stat-label">Year Experience</div>
-                    </div>
-                </div>
+<footer id="contact">
+  <section class="wrap">
+    <div class="contact">
+      <canvas class="dots"></canvas>
+      <h2>Let's <em class="note left">build<svg class="ink" viewBox="0 0 120 16" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 8C28 3 78 2 117 5C84 6 44 8 20 13C48 10 78 9 104 11"/></svg></em> something epic.</h2>
+      <div class="ways">
+        <a class="way" href="https://x.com/DaikiEditor" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.65h2.039L6.486 3.24H4.298Z"/></svg><span>DM on X</span><b>@DaikiEditor</b></a>
+        <a class="way" href="mailto:daiki.editor@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20v2.2l-10 7-10-7zM2 8.6l10 7 10-7V20H2z"/></svg><span>Email</span><b>daiki.editor@gmail.com</b></a>
+        <button class="way" type="button" data-copy="daikieditor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.369a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.09-.32 13.68.099 18.21a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.927 1.793 8.18 1.793 12.061 0a.073.073 0 0 1 .078.01c.12.099.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.076.076 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.001-3.03.077.077 0 0 0 .032-.055c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.331c-1.182 0-2.157-1.085-2.157-2.419 0-1.333.955-2.418 2.157-2.418 1.21 0 2.176 1.094 2.157 2.418 0 1.334-.956 2.419-2.157 2.419Zm7.974 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.418 2.157-2.418 1.21 0 2.176 1.094 2.157 2.418 0 1.334-.946 2.419-2.157 2.419Z"/></svg><span>Discord</span><b>daikieditor</b></button>
+      </div>
+    </div>
+  </section>
+  <div class="wrap foot">
+    <b>DAIKI EDITOR</b>
+    <div><a href="mailto:daiki.editor@gmail.com">Email</a><a href="https://x.com/DaikiEditor" target="_blank" rel="noopener">Twitter</a><button type="button" data-copy="daikieditor">Discord</button><span>© 2026</span></div>
+  </div>
+</footer>
+<dialog class="player" id="player" aria-label="Video player"><header><strong></strong><button type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg></button></header><div class="screen"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
 
-                <p class="narrator-note-hero">"With great power comes great responsibility."<span class="attribution">— Ben Parker</span></p>
+<script>
+/* ============================================================
+   SEUS VÍDEOS. Para adicionar um, copie uma linha e troque:
+   id = o código do vídeo no link do YouTube
+        (depois de "watch?v=" nos longos, depois de "/shorts/" nos Shorts).
+   views é opcional: sem ele, a capa fica sem etiqueta.
+   ============================================================ */
+const LONG = [
+  {id:"TRo-c_451Q4", channel:"High Fashion", title:"Halloween Quest FULL Guide", views:"90K+"},
+  {id:"SsRyIfeq9-s", channel:"High Fashion", title:"I Became a DTI Developer for a Day", views:"10K+"},
+  {id:"CY8cEcl33Pc", channel:"High Fashion", title:"You'll LOSE These RARE DTI Items!", views:"36K+"},
+  {id:"a7X1QeyOG6I", channel:"HyperCookiie", title:"Everytime I fall In Roblox Obby...", views:"188K+"},
+  {id:"U-Xs6nw5cXg", channel:"Layla",       title:"First Day Back To School Was A MESS!", views:"1.6M+"},
+  {id:"ZUe9yIgvwpM", channel:"Rex",         title:"ROBLOX GIANT JENGA...", views:"117K+"},
+  {id:"QzbzpXnwAJU", channel:"ashlele",     title:"DON'T TRUST The DOLL at 3AM", views:"152K+"},
+  {id:"C1d2WDcnkLY", channel:"ashlele",     title:"I Forgot to STOP RECORDING..", views:"210K+"},
+  {id:"xfe94UoznGA", channel:"ashlele",     title:"DON'T PLAY DTI in Your BASEMENT..", views:"82K+"},
+  {id:"sLdy2MT4kKw", channel:"Layla",       title:"HARDEST Roblox KPOP Games!", views:"825K+"},
+  {id:"6VsOab3HFt4", channel:"Layla",       title:"I Woke Up As A KPOP DEMON HUNTER!", views:"506K+"},
+  {id:"MwebwFGGnFw", channel:"Layla",       title:"The Saja Boys Ruined Our Vacation", views:"676K+"},
+  {id:"C4ZHCHDGRCE", channel:"Layla",       title:"My Parents KICKED Us OUT!", views:"452K+"},
+  {id:"3h4sLAkp6V0", channel:"Layla",       title:"The DEER STOLE My BROTHER!?!", views:"336K+"},
+];
 
-                <div class="hero-cta-row">
-                    <a href="https://x.com/DaikiEditor" target="_blank" rel="noopener" class="cta-button">● DM ME ON X →</a>
-                    <a href="#work" class="see-work-link">↓ SEE THE WORK</a>
-                </div>
-            </div>
+/* ID numérico do seu Discord (não é o nick). Com ele preenchido, o botão Discord abre o seu perfil.
+   No Discord: Configurações > Avançado > Modo de desenvolvedor; depois clique no seu avatar > Copiar ID do usuário. */
+const DISCORD_ID = "405475239796146206";
 
-            <div class="hero-video-col" id="showreel">
-                <div class="video-card-label">Client Spotlight</div>
-                <div class="video-card border-spider">
-                    <div class="video-container">
-                        <iframe width="100%" height="100%" src="https://www.youtube.com/embed/asSBUU-kBrA?si=Yhso6gZNSopbHpFQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                    </div>
-                </div>
-                <p class="video-card-caption">A deep dive into my pacing and storytelling style for a client I've worked extensively with.</p>
-            </div>
-        </div>
-    </section>
+const SHORTS = [
+  // {id:"CODIGO_DO_SHORT", channel:"Nome do canal", title:"Título do short"},
+];
 
-    <section class="trusted-section halftone-bg">
-        <div class="container">
-            <div class="trusted-label">// Channels I've Edited For (click to filter)</div>
-            <div class="trusted-names">
-                <span data-channel="ashele" onclick="filterChannel('ashele')">ASHELE</span>
-                <span data-channel="layla" onclick="filterChannel('layla')">LAYLA</span>
-                <span data-channel="hypercookie" onclick="filterChannel('hypercookie')">HYPERCOOKIE</span>
-                <span data-channel="rex" onclick="filterChannel('rex')">REX</span>
-            </div>
-        </div>
-    </section>
+{
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const yt = (id, f) => `https://i.ytimg.com/vi/${id}/${f}.jpg`;
+const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 
-    <section id="work" class="portfolio-section halftone-bg">
-        <div class="container">
-            <h2 class="section-title">// Selected Work</h2>
-            
-            <div class="grid" id="portfolioGrid">
+/* Usa a melhor capa que o YouTube tiver */
+const cover = img => {
+  const list = [...(img.dataset.short ? ["oardefault"] : []), "maxresdefault", "sddefault"].map(f => yt(img.dataset.yt,f));
+  const next = () => { if (list.length) img.src = list.shift(); else img.onload = img.onerror = null; };
+  img.onload = () => { if (img.naturalWidth < 200) next(); };
+  img.onerror = next; next();
+};
 
-                <a href="https://www.youtube.com/watch?v=a7X1QeyOG6I&t" target="_blank" data-channel="hypercookie" class="portfolio-card" style="text-decoration: none; display: block;">                
-                    <div class="grid-item border-spider">
-                        <div class="thumbnail-placeholder">
-                            <img src="https://i.ytimg.com/vi/a7X1QeyOG6I/sddefault.jpg" alt="Thumbnail do vídeo">
-                        </div>
-                        <div class="item-info">
-                            <div class="item-category">Edited for HyperCookie</div>
-                            <div class="item-title">Everytime I fall In Roblox Obby...</div>
-                        </div>
-                    </div>
-                </a>
+/* ---- Long / Shorts ---- */
+const kind = $("#kind"), grid = $("#grid"), SETS = {long:LONG, shorts:SHORTS};
+let now = "long";
+const press = (box, on) => box.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", on(b)));
+const show = () => {
+  const short = now==="shorts";
+  grid.innerHTML = SETS[now].map((v,i) => `<a class="card${short?" short":""}" style="--i:${i}" href="https://www.youtube.com/${short?"shorts/":"watch?v="}${v.id}" target="_blank" rel="noopener" data-id="${v.id}"><div class="in">
+    <div class="thumb"><img data-yt="${v.id}"${short?' data-short="1"':""} alt="" loading="lazy">${v.views?`<span class="views" title="Views"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C6.5 5 2.700 9 1.500 12c1.200 3 5 7 10.500 7s9.300-4 10.500-7C21.300 9 17.500 5 12 5zm0 11.200a4.200 4.200 0 110-8.400 4.200 4.200 0 010 8.400zm0-2.200a2 2 0 100-4 2 2 0 000 4z"/></svg>${esc(v.views)}</span>`:""}</div>
+    <div class="info"><small>${esc(v.channel)}</small><strong title="${esc(v.title)}">${esc(v.title)}</strong></div></div></a>`).join("")
+    || `<p class="soon"><b>Shorts coming soon.</b></p>`;
+  grid.querySelectorAll("img").forEach(cover);
+};
+const pick = k => {
+  now = k; press(kind, b => b.dataset.k===k); kind.querySelectorAll("button").forEach(b => b.classList.toggle("alt", b.dataset.k!==k));
+  show();
+};
+kind.onclick = e => { const b = e.target.closest("button"); if (b) pick(b.dataset.k); };
+pick("long"); cover($("#spot img"));
 
-                <a href="https://www.youtube.com/watch?v=U-Xs6nw5cXg&t=" target="_blank" data-channel="layla" class="portfolio-card" style="text-decoration: none; display: block;">
-                    <div class="grid-item border-spider">
-                        <div class="thumbnail-placeholder">
-                            <img src="https://i.ytimg.com/vi/U-Xs6nw5cXg/sddefault.jpg" alt="Thumbnail do vídeo">
-                        </div>
-                        <div class="item-info">
-                            <div class="item-category">Edited for Layla (+1M Views)</div>
-                            <div class="item-title">My First Day Back To School Was A MESS!..(Brookhaven)</div>
-                        </div>
-                    </div>
-                </a>
+/* ---- halftone: pontos que crescem em direção ao canto ---- */
+const amount = (x,y,corner) => corner ? Math.max(0, .74 - Math.hypot(1-x,y)) : Math.max(0, Math.abs(x-.5)*1.7 + y*.75 - .86); // na abertura, só o canto da teia; 0 = sem ponto, 1 = ponto cheio
+const reach = w => Math.max(230,Math.min(560,w*.36)); // tamanho do canto com halftone na abertura
+document.querySelectorAll("canvas.dots").forEach(cv => {
+  const box = cv.parentElement, ctx = cv.getContext("2d"), G = 13, corner = cv.dataset.corner;
+  const ro = new ResizeObserver(() => {
+    const d = Math.min(2,devicePixelRatio||1), w = box.clientWidth, h = box.clientHeight;
+    cv.width = w*d; cv.height = h*d; ctx.scale(d,d); ctx.fillStyle = "#e0262c"; ctx.beginPath();
+    for (let j=0, y=0; y<h+G; j++, y+=G*.5) for (let x=(j%2)*G/2; x<w+G; x+=G) {
+      const r = Math.min(1,corner ? amount(1-(w-x)/reach(w),y/reach(w),1) : amount(x/w,y/Math.max(h,1)))*G*.46;
+      if (r>.5) { ctx.moveTo(x+r,y); ctx.arc(x,y,r,0,7); }
+    }
+    ctx.fill();
+  }); ro.observe(box);
+});
 
-                <a href="https://www.youtube.com/watch?v=ZUe9yIgvwpM" target="_blank" data-channel="rex" class="portfolio-card" style="text-decoration: none; display: block;">
+/* ---- teia com física ----
+   O centro fica em data-cx/data-cy (fração da largura e da altura); na abertura ele fica fora da página, no canto de cima. Cada cruzamento é um ponto com mola:
+   o mouse puxa, os vizinhos vão junto e tudo balança até parar.
+   O que tem a classe "stuck" faz parte da teia: os fios passam por trás da peça e andam com ela.
+   Dá para puxar as peças com o mouse, e rolar a página dá um tranco na teia. */
+document.querySelectorAll("canvas.web").forEach(cv => {
+  const box = cv.parentElement, ctx = cv.getContext("2d");
+  const N = +cv.dataset.n || 22, ang = Array.from({length:N},(_,i) => (i + .09*Math.sin(i*2.7))/N*Math.PI*2);
+  const items = [...box.querySelectorAll(".stuck")].map(el => ({el, x:0,y:0,vx:0,vy:0,a:0,va:0, near:[], grab:null}));
+  let w = 0, h = 0, M = 0, nodes = [], lines = [], mx = 0, my = 0, on = false, glow = 0, raf = 0, last = 0, seen = true;
+  const at = (i,j) => nodes[((i+N)%N)*M+j];
 
-                    <div class="grid-item border-spider">
-                        <div class="thumbnail-placeholder">
-                        <img src="https://i.ytimg.com/vi/ZUe9yIgvwpM/sddefault.jpg" alt="Thumbnail do vídeo">
-                        </div>
-                        <div class="item-info">
-                            <div class="item-category">Edited for Rex</div>
-                            <div class="item-title">ROBLOX GIANT JENGA...</div>
-                        </div>
-                    </div>
-                </a>
+  const build = () => {
+    const o = box.getBoundingClientRect(), rel = el => { const q = el.getBoundingClientRect(); return {l:q.left-o.left, t:q.top-o.top, w:q.width, h:q.height, cx:q.left-o.left+q.width/2, cy:q.top-o.top+q.height/2}; };
+    items.forEach(it => { it.el.style.transform = "none"; }); // posição de repouso
+    const c = {cx:w*cv.dataset.cx, cy:h*cv.dataset.cy};
+    items.forEach(it => {
+      const q = rel(it.el);
+      it.px = q.cx; it.py = q.cy; it.hw = q.w/2; it.hh = q.h/2;
+    });
+    /* anéis, ajustados para um deles passar pelo meio da frase */
+    const far = Math.max(...[[0,0],[w,0],[0,h],[w,h]].map(([x,y]) => Math.hypot(x-c.cx,y-c.cy)))*1.12, rings = [0];
+    for (let r=52;r<far*1.2;r=r*1.09+24) rings.push(r);
+    const q = items.at(-1);
+    if (q) { const d = Math.hypot(q.px-c.cx,q.py-c.cy)*1.04, k = rings.slice(2).reduce((a,b) => Math.abs(b-d)<Math.abs(a-d)?b:a); rings.forEach((v,i) => rings[i] = v*d/k); }
+    M = rings.length; nodes = [];
+    ang.forEach(a => rings.forEach((r,j) => nodes.push({x0:c.cx+Math.cos(a)*r, y0:c.cy+Math.sin(a)*r, x:0,y:0,vx:0,vy:0, fix:j===0||j===M-1})));
+    const gap = (it,x,y) => Math.hypot(Math.max(0,Math.abs(x-it.px)-it.hw), Math.max(0,Math.abs(y-it.py)-it.hh));
+    items.forEach(it => {
+      it.near = nodes.filter(n => !n.fix).map(n => ({n, w:Math.exp(-((gap(it,n.x0,n.y0)/130)**2)), lx:n.x0-it.px, ly:n.y0-it.py})).filter(e => e.w>.03);
+      it.sum = it.near.reduce((a,e) => a+e.w, 0) || 1;
+    });
+    /* cada fio vira uma linha de pontinhos; perto de uma peça eles seguem a peça */
+    const sample = (p,m,t,x,y) => ({x,y,p,m,t, k:items.map(it => ({it, w:Math.exp(-((gap(it,x,y)/85)**2)), lx:x-it.px, ly:y-it.py})).filter(e => e.w>.02)});
+    const inside = l => l.some(q => q.x>-160 && q.x<w+160 && q.y>-160 && q.y<h+160);
+    lines = [];
+    for (let i=0;i<N;i++) for (let j=0;j<M-1;j++) {
+      const p = at(i,j), up = at(i,j+1), l = [];
+      const n = Math.max(2,Math.ceil(Math.hypot(up.x0-p.x0,up.y0-p.y0)/24));
+      for (let k=0;k<=n;k++) { const t = k/n; l.push(sample(p,up,t, p.x0+(up.x0-p.x0)*t, p.y0+(up.y0-p.y0)*t)); }
+      if (inside(l)) lines.push(l);
+      if (!j) continue;
+      const b = at(i+1,j), e = [], qx = (p.x0+b.x0)/2, qy = (p.y0+b.y0)/2, kx = qx+(c.cx-qx)*.2, ky = qy+(c.cy-qy)*.2;
+      const g = Math.max(6,Math.ceil(Math.hypot(b.x0-p.x0,b.y0-p.y0)/12));
+      for (let k=0;k<=g;k++) { const t = k/g, u = 1-t; e.push(sample(p,b,t, u*u*p.x0+2*u*t*kx+t*t*b.x0, u*u*p.y0+2*u*t*ky+t*t*b.y0)); }
+      if (inside(e)) lines.push(e);
+    }
+  };
 
-                <a href="https://www.youtube.com/watch?v=QzbzpXnwAJU" target="_blank" data-channel="ashele" class="portfolio-card" style="text-decoration: none; display: block;">
-                    <div class="grid-item border-spider">
-                        <div class="thumbnail-placeholder">
-                            <img src="https://i.ytimg.com/vi/QzbzpXnwAJU/sddefault.jpg" alt="Thumbnail do vídeo">
-                        </div>
-                        <div class="item-info">
-                            <div class="item-category">Edited for Ashele</div>
-                            <div class="item-title">DON'T TRUST The DOLL at 3AM in Dress To Impress..</div>
-                        </div>
-                    </div>
-                </a>
+  const sim = dt => {
+    let e = 0;
+    for (let i=0;i<N;i++) for (let j=0;j<M;j++) {
+      const n = at(i,j); if (n.fix) continue;
+      let gx = 0, gy = 0;
+      if (on) { const dx = mx-n.x0, dy = my-n.y0, k = .42*Math.exp(-(dx*dx+dy*dy)/26000); gx = dx*k; gy = dy*k; }
+      const A = at(i-1,j), B = at(i+1,j), C = at(i,j-1), D = at(i,j+1);
+      n.fx = 95*(gx-n.x) + 60*((A.x+B.x+C.x+D.x)/4-n.x) - 7*n.vx;
+      n.fy = 95*(gy-n.y) + 60*((A.y+B.y+C.y+D.y)/4-n.y) - 7*n.vy;
+    }
+    for (const it of items) {
+      let sx = 0, sy = 0, t = 0;
+      for (const {n,w,lx,ly} of it.near) {
+        const ex = n.x-(it.x-it.a*ly), ey = n.y-(it.y+it.a*lx); // quanto a teia e a peça se afastaram
+        sx += w*ex; sy += w*ey; t += w*(lx*ey-ly*ex);
+        n.fx -= 90*w*ex; n.fy -= 90*w*ey;                        // a peça também puxa a teia
+      }
+      const I = ((it.hw+60)**2+(it.hh+60)**2);
+      let fx = 110*sx/it.sum - 12*it.x - 5*it.vx, fy = 110*sy/it.sum - 12*it.y - 5*it.vy;
+      if (it.grab) { fx += 260*(mx-it.grab.x-it.x) - 14*it.vx; fy += 260*(my-it.grab.y-it.y) - 14*it.vy; }
+      it.vx += fx*dt; it.vy += fy*dt; it.va += (80*t/it.sum/I - 34*it.a - 4*it.va)*dt;
+      it.x += it.vx*dt; it.y += it.vy*dt; it.a = Math.max(-.2,Math.min(.2,it.a+it.va*dt));
+      e = Math.max(e, Math.abs(it.vx), Math.abs(it.vy), Math.abs(it.va)*60, Math.abs(fx)/20, Math.abs(fy)/20);
+    }
+    for (const n of nodes) { if (n.fix) continue;
+      n.vx += n.fx*dt; n.vy += n.fy*dt; n.x += n.vx*dt; n.y += n.vy*dt;
+      e = Math.max(e, Math.abs(n.vx), Math.abs(n.vy), Math.abs(n.fx)/20, Math.abs(n.fy)/20);
+    }
+    return e;
+  };
 
-                <a href="https://www.youtube.com/watch?v=C1d2WDcnkLY" target="_blank" data-channel="ashele" class="portfolio-card" style="text-decoration: none; display: block;">
-                    <div class="grid-item border-spider">
-                        <div class="thumbnail-placeholder">
-                            <img src="https://i.ytimg.com/vi/C1d2WDcnkLY/sddefault.jpg" alt="Thumbnail do vídeo">
-                        </div>
-                        <div class="item-info">
-                            <div class="item-category">Edited for Ashele</div>
-                            <div class="item-title">I Forgot to STOP RECORDING.. (DON'T WATCH)</div>
-                        </div>
-                    </div>
-                </a>
+  const draw = () => {
+    ctx.clearRect(0,0,w,h); ctx.beginPath();
+    for (const l of lines) for (let i=0;i<l.length;i++) {
+      const q = l[i], u = 1-q.t; let dx = q.p.x*u+q.m.x*q.t, dy = q.p.y*u+q.m.y*q.t;
+      for (const {it,w,lx,ly} of q.k) { dx += w*(it.x-it.a*ly-dx); dy += w*(it.y+it.a*lx-dy); }
+      i ? ctx.lineTo(q.x+dx,q.y+dy) : ctx.moveTo(q.x+dx,q.y+dy);
+    }
+    ctx.lineJoin = "round";
+    /* contorno escuro e fio claro: a teia passa por cima do halftone. Isso só existe no canto */
+    const tone = (c,a) => { const g = ctx.createRadialGradient(w,0,0,w,0,reach(w)); g.addColorStop(0,`rgba(${c},${a})`); g.addColorStop(1,`rgba(${c},0)`); return g; };
+    ctx.strokeStyle = tone("14,14,15",.85); ctx.lineWidth = 4; ctx.stroke();
+    ctx.strokeStyle = tone("255,255,255",.15); ctx.lineWidth = 1.1; ctx.stroke();
+    if (glow>.01) { // os fios perto do mouse acendem em vermelho, inclusive os das peças
+      const g = ctx.createRadialGradient(mx,my,0,mx,my,230);
+      g.addColorStop(0,`rgba(255,59,59,${glow.toFixed(3)})`); g.addColorStop(1,"rgba(255,59,59,0)");
+      ctx.strokeStyle = g; ctx.lineWidth = 1.7; ctx.stroke();
+    }
+    for (const it of items) it.el.style.transform = `translate(${it.x.toFixed(2)}px,${it.y.toFixed(2)}px) rotate(${it.a.toFixed(4)}rad)`; // os fios passam por trás das peças
+  };
 
-                <a href="https://www.youtube.com/watch?v=xfe94UoznGA" target="_blank" data-channel="ashele" class="portfolio-card" style="text-decoration: none; display: block;">
-                    <div class="grid-item border-spider">
-                        <div class="thumbnail-placeholder">
-                            <img src="https://i.ytimg.com/vi/xfe94UoznGA/sddefault.jpg" alt="Thumbnail do vídeo">
-                        </div>
-                        <div class="item-info">
-                            <div class="item-category">Edited for Ashele</div>
-                            <div class="item-title">DON'T PLAY Dress To Impress in Your BASEMENT..</div>
-                        </div>
-                    </div>
-                </a>
+  const step = t => {
+    const dt = Math.min(.034,(t-last)/1000||.016); last = t; let e = 0;
+    for (let k=0;k<4;k++) e = sim(dt/4);
+    glow += ((on?1:0)-glow)*Math.min(1,dt*7);
+    draw(); raf = (e>1.2 || Math.abs((on?1:0)-glow)>.01) && seen ? requestAnimationFrame(step) : 0;
+  };
+  const wake = () => { if (!raf && seen && !calm && nodes.length) { last = performance.now(); raf = requestAnimationFrame(step); } };
 
-                <a href="https://www.youtube.com/watch?v=sLdy2MT4kKw" target="_blank" data-channel="layla" class="portfolio-card" style="text-decoration: none; display: block;">
-                    <div class="grid-item border-spider">
-                        <div class="thumbnail-placeholder">
-                            <img src="https://i.ytimg.com/vi/sLdy2MT4kKw/sddefault.jpg" alt="Thumbnail do vídeo">
-                        </div>
-                        <div class="item-info">
-                            <div class="item-category">Edited for Layla</div>
-                            <div class="item-title">HARDEST Roblox KPOP DEMON HUNTERS Games!</div>
-                        </div>
-                    </div>
-                </a>
+  const fit = () => {
+    const d = Math.min(2,devicePixelRatio||1); w = box.clientWidth; h = box.clientHeight;
+    cv.width = w*d; cv.height = h*d; ctx.setTransform(d,0,0,d,0,0); build(); draw(); wake();
+  };
+  const ro = new ResizeObserver(fit); ro.observe(box);
+  document.fonts?.ready.then(fit);
+  if (calm) return;
 
-                <a href="https://www.youtube.com/watch?v=6VsOab3HFt4" target="_blank" data-channel="layla" class="portfolio-card" style="text-decoration: none; display: block;">
-                    <div class="grid-item border-spider">
-                        <div class="thumbnail-placeholder">
-                            <img src="https://i.ytimg.com/vi/6VsOab3HFt4/sddefault.jpg" alt="Thumbnail do vídeo">
-                        </div>
-                        <div class="item-info">
-                            <div class="item-category">Edited for Layla</div>
-                            <div class="item-title">I Woke Up As A KPOP DEMON HUNTER! (Brookhaven)</div>
-                        </div>
-                    </div>
-                </a>
+  const io = new IntersectionObserver(([q]) => { seen = q.isIntersecting; wake(); }); io.observe(box);
+  const move = e => { const r = box.getBoundingClientRect(); mx = e.clientX-r.left; my = e.clientY-r.top; };
+  box.addEventListener("pointermove", e => { if (e.pointerType!=="mouse") return; move(e); on = !e.target.closest(".brand"); wake(); }); // em cima do logo só aparece o sentido aranha
+  box.addEventListener("pointerleave", () => { on = false; wake(); });
+  // no celular, acende onde o dedo toca
+  box.addEventListener("pointerdown", e => { if (e.pointerType==="mouse") return; move(e); on = true; wake(); setTimeout(() => { on = false; wake(); }, 700); });
+  let sy = scrollY;
+  addEventListener("scroll", () => {
+    const k = Math.max(-60,Math.min(60,scrollY-sy))*-2.2; sy = scrollY; if (!seen) return;
+    nodes.forEach(n => { if (!n.fix) n.vy += k*.5; }); items.forEach(it => { it.vy += k*.7; it.va += k*.0012; }); wake();
+  }, {passive:true});
 
-                <a href="https://www.youtube.com/watch?v=MwebwFGGnFw" target="_blank" data-channel="layla" class="portfolio-card" style="text-decoration: none; display: block;">
-                    <div class="grid-item border-spider">
-                        <div class="thumbnail-placeholder">
-                            <img src="https://i.ytimg.com/vi/MwebwFGGnFw/sddefault.jpg" alt="Thumbnail do vídeo">
-                        </div>
-                        <div class="item-info">
-                            <div class="item-category">Edited for Layla</div>
-                            <div class="item-title">The Saja Boys Ruined Our Summer Vacation...(Brookhaven)</div>
-                        </div>
-                    </div>
-                </a>
+  /* puxar a peça com o mouse; um clique normal continua sendo clique */
+  items.forEach(it => {
+    let sx = 0, sy0 = 0, moved = false;
+    it.el.addEventListener("dragstart", e => e.preventDefault());
+    it.el.addEventListener("pointerdown", e => {
+      if (e.pointerType!=="mouse" || e.button) return;
+      move(e); sx = e.clientX; sy0 = e.clientY; moved = false; it.grab = {x:mx-it.x, y:my-it.y};
+      const mv = e => { move(e); if (Math.hypot(e.clientX-sx,e.clientY-sy0)>5) moved = true; wake(); };
+      const up = () => { it.grab = null; removeEventListener("pointermove",mv); removeEventListener("pointerup",up); removeEventListener("pointercancel",up); wake(); };
+      addEventListener("pointermove",mv); addEventListener("pointerup",up); addEventListener("pointercancel",up);
+    });
+    it.el.addEventListener("click", e => { if (moved) { e.preventDefault(); moved = false; } });
+  });
+});
 
-                <a href="https://www.youtube.com/watch?v=C4ZHCHDGRCE" target="_blank" data-channel="layla" class="portfolio-card" style="text-decoration: none; display: block;">
-                    <div class="grid-item border-spider">
-                        <div class="thumbnail-placeholder">
-                            <img src="https://i.ytimg.com/vi/C4ZHCHDGRCE/sddefault.jpg" alt="Thumbnail do vídeo">
-                        </div>
-                        <div class="item-info">
-                            <div class="item-category">Edited for Layla</div>
-                            <div class="item-title">My Parents KICKED Us OUT Of Our House..(Brookhaven)</div>
-                        </div>
-                    </div>
-                </a>
+/* ---- player dentro do site ----
+   O Client Spotlight toca no próprio card; os vídeos da galeria abrem numa janela por cima da página.
+   O YouTube só libera o player em página com endereço (http/https). Com o arquivo aberto
+   direto da pasta (file://) ele dá "Error 153", então nesse caso aparece só um aviso. */
+const box = $("#player"), screen = box.querySelector(".screen"), spot = $("#spot");
+let toastT;
+const toast = (text, ms=2200) => { const el = $("#toast"); el.textContent = text; el.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("show"), ms); };
+const local = () => location.protocol==="file:" && (toast("Aberto direto da pasta o YouTube bloqueia o player. Use o testar-site.bat ou publique o site.",7000), true);
+const video = (id, title) => {
+  const f = document.createElement("iframe");
+  f.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1`; f.title = title;
+  f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+  f.referrerPolicy = "strict-origin-when-cross-origin"; f.allowFullscreen = true;
+  return f;
+};
+const inline = document.createElement("div"); inline.className = "screen"; // ocupa o lugar da capa enquanto o destaque toca
+spot.onclick = () => { if (local()) return; const f = video(spot.dataset.id,"Client Spotlight"); inline.replaceChildren(f); spot.replaceWith(inline); f.focus(); };
+const play = (id, title, short) => {
+  if (inline.isConnected) { inline.replaceWith(spot); inline.replaceChildren(); } // um vídeo de cada vez
+  box.classList.toggle("short",short); screen.classList.toggle("tall",short);
+  box.querySelector("strong").textContent = title; screen.replaceChildren(video(id,title)); box.showModal();
+};
+box.onclose = () => screen.replaceChildren();
+box.onclick = e => { if (e.target===box || e.target.closest("button")) box.close(); };
+grid.addEventListener("click", e => {
+  const a = e.target.closest(".card"); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault(); if (!local()) play(a.dataset.id, a.querySelector("strong").textContent, now==="shorts");
+});
 
-                <a href="https://www.youtube.com/watch?v=3h4sLAkp6V0" target="_blank" data-channel="layla" class="portfolio-card" style="text-decoration: none; display: block;">
-                    <div class="grid-item border-spider">
-                        <div class="thumbnail-placeholder">
-                            <img src="https://i.ytimg.com/vi/3h4sLAkp6V0/sddefault.jpg" alt="Thumbnail do vídeo">
-                        </div>
-                        <div class="item-info">
-                            <div class="item-category">Edited for Layla</div>
-                            <div class="item-title">The DEER From 99 Nights STOLE My BROTHER!?!(Brookhaven)</div>
-                        </div>
-                    </div>
-                </a>
-            </div>
+/* ---- clique na frase do Ben Parker: um pop e faíscas saindo dos cantos ---- */
+const pop = (el, frames) => el.addEventListener("click", e => {
+  if (e.defaultPrevented || calm) return; // estava arrastando, não clicando
+  el.animate(frames, {duration:620, easing:"ease-out"});
+  const W = el.offsetWidth, H = el.offsetHeight, k = Math.min(1.25,Math.max(.8,H/55));
+  [[0,0,-135],[W,0,-45],[W,H,45],[0,H,135]].forEach(([x,y,a],c) => [-32,0,32].forEach((d,i) => {
+    const s = document.createElement("i"); s.className = "spark";
+    s.style.cssText = `left:${x}px;top:${y}px;--l:${(i===1?24:16)*k}px;--c:${(i+c)%3===1?"#f3e6c4":"var(--red)"}`;
+    el.append(s);
+    const at = (r,z) => `rotate(${a+d}deg) translateX(${r*k}px) scaleX(${z})`;
+    s.animate([{transform:at(4,0),opacity:1},{transform:at(9,1),opacity:1,offset:.35},{transform:at(22,.95),opacity:1,offset:.6},{transform:at(36,0),opacity:0}],
+      {duration:640+i*60, delay:40+c*18, easing:"cubic-bezier(.2,.7,.3,1)", fill:"both"}).onfinish = () => s.remove();
+  }));
+});
+pop($(".quote"), [{scale:1},{scale:1.08,offset:.22},{scale:.975,offset:.48},{scale:1.015,offset:.72},{scale:1}]);
 
-            <div id="filterEmptyMsg" style="display: none; text-align: center; color: #888888; padding: 40px 0;">
-                No videos added for this channel yet.
-            </div>
-
-            <div id="clearFilterWrap" style="display: none; text-align: center; margin-top: 30px;">
-                <a href="#work" onclick="clearFilter(event)" style="color: #888888; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #444444; padding-bottom: 4px;">← Show All</a>
-            </div>
-        </div>
-    </section>
-
-    <footer id="contact">
-        <div class="container">
-            <div class="contact-card">
-                <span class="contact-label">CONTACT</span>
-                <h2 class="contact-heading">Let's build something epic.</h2>
-
-                <div class="contact-grid">
-                    <a href="https://x.com/DaikiEditor" target="_blank" class="contact-item">
-                        <div class="contact-icon">
-                            <svg viewBox="0 0 24 24"><path d="M18.9 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.65h2.039L6.486 3.24H4.298Z"/></svg>
-                        </div>
-                        <div class="contact-item-label">DM ON X</div>
-                        <div class="contact-item-value">@DaikiEditor</div>
-                    </a>
-
-                    <a href="mailto:daiki.editor@gmail.com" class="contact-item">
-                        <div class="contact-icon">
-                            <svg viewBox="0 0 24 24"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13Zm2.2.5 7.8 6.2 7.8-6.2H4.2ZM4 7.4V18h16V7.4l-8 6.35L4 7.4Z"/></svg>
-                        </div>
-                        <div class="contact-item-label">EMAIL</div>
-                        <div class="contact-item-value">daiki.editor@gmail.com</div>
-                    </a>
-
-                    <a href="#" onclick="copyDiscord(event)" class="contact-item">
-                        <div class="contact-icon">
-                            <svg viewBox="0 0 24 24"><path d="M20.317 4.369a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.09-.32 13.68.099 18.21a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.927 1.793 8.18 1.793 12.061 0a.073.073 0 0 1 .078.01c.12.099.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.076.076 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.001-3.03.077.077 0 0 0 .032-.055c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.331c-1.182 0-2.157-1.085-2.157-2.419 0-1.333.955-2.418 2.157-2.418 1.21 0 2.176 1.094 2.157 2.418 0 1.334-.956 2.419-2.157 2.419Zm7.974 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.418 2.157-2.418 1.21 0 2.176 1.094 2.157 2.418 0 1.334-.946 2.419-2.157 2.419Z"/></svg>
-                        </div>
-                        <div class="contact-item-label">DISCORD</div>
-                        <div class="contact-item-value">daikieditor</div>
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <div class="footer-bar">
-            <div class="container footer-bar-inner">
-                <div class="footer-logo">DAIKI EDITOR</div>
-                <div class="footer-right">
-                    <div class="footer-links">
-                        <a href="mailto:daiki.editor@gmail.com">Email</a>
-                        <a href="https://x.com/DaikiEditor" target="_blank">Twitter</a>
-                        <a href="#" onclick="copyDiscord(event)">Discord</a>
-                    </div>
-                    <div class="footer-copyright">© 2026</div>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <div class="copy-toast" id="copyToast">Copiado: daikieditor</div>
-
-    <script>
-        function filterChannel(channel) {
-            const cards = document.querySelectorAll('.portfolio-card');
-            const emptyMsg = document.getElementById('filterEmptyMsg');
-            const clearWrap = document.getElementById('clearFilterWrap');
-            const spans = document.querySelectorAll('.trusted-names span');
-
-            let visibleCount = 0;
-
-            cards.forEach(card => {
-                if (card.getAttribute('data-channel') === channel) {
-                    card.style.display = 'block';
-                    visibleCount++;
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-
-            spans.forEach(span => {
-                span.classList.toggle('active-filter', span.getAttribute('data-channel') === channel);
-            });
-
-            emptyMsg.style.display = visibleCount === 0 ? 'block' : 'none';
-            clearWrap.style.display = 'block';
-
-            document.getElementById('work').scrollIntoView({ behavior: 'smooth' });
-        }
-
-        function clearFilter(e) {
-            e.preventDefault();
-            const cards = document.querySelectorAll('.portfolio-card');
-            const emptyMsg = document.getElementById('filterEmptyMsg');
-            const clearWrap = document.getElementById('clearFilterWrap');
-            const spans = document.querySelectorAll('.trusted-names span');
-
-            cards.forEach(card => card.style.display = 'block');
-            spans.forEach(span => span.classList.remove('active-filter'));
-            emptyMsg.style.display = 'none';
-            clearWrap.style.display = 'none';
-        }
-
-        function copyDiscord(e) {
-            e.preventDefault();
-            const text = "daikieditor";
-
-            function showToast() {
-                const toast = document.getElementById('copyToast');
-                toast.classList.add('show');
-                setTimeout(() => {
-                    toast.classList.remove('show');
-                }, 2000);
-            }
-
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(text).then(showToast).catch(() => {
-                    fallbackCopy(text);
-                    showToast();
-                });
-            } else {
-                fallbackCopy(text);
-                showToast();
-            }
-        }
-
-        function fallbackCopy(text) {
-            const input = document.createElement('textarea');
-            input.value = text;
-            input.style.position = 'fixed';
-            input.style.opacity = '0';
-            document.body.appendChild(input);
-            input.focus();
-            input.select();
-            try {
-                document.execCommand('copy');
-            } catch (err) {
-                console.error('Falha ao copiar:', err);
-            }
-            document.body.removeChild(input);
-        }
-    </script>
-
+/* ---- Discord: abre o perfil; sem DISCORD_ID, copia o nick ---- */
+const copy = async text => {
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; }
+  catch { const t = document.createElement("textarea"); t.value = text; t.style.cssText = "position:fixed;opacity:0"; document.body.append(t); t.select(); ok = document.execCommand("copy"); t.remove(); }
+  toast(ok ? "Copied: "+text : "Discord: "+text);
+};
+document.querySelectorAll("[data-copy]").forEach(b => b.onclick = () => DISCORD_ID ? open("https://discord.com/users/"+DISCORD_ID,"_blank","noopener") : copy(b.dataset.copy));
+}
+</script>
 </body>
 </html>
